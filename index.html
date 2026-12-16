@@ -2440,19 +2440,25 @@ const ATHER_WATCH_DATA = {
     font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
   a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
   a:hover { border-bottom-color: var(--text); }
-  .wrap { max-width: 1144px; margin: 0 auto; padding: 32px 32px 64px; }
-  section, .hero { border: 1px solid var(--rule); padding: 56px; margin-top: 24px; }
+  .wrap { max-width: 1144px; margin: 0 auto; padding: 24px 24px 48px; }
+  section, .hero { border: 1px solid var(--rule); padding: 36px 40px; margin-top: 16px; }
 
   /* ---------- page header ---------- */
-  .top { border: 1px solid var(--rule); padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-  .top .name { font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
-  .top .desc { font-size: 13px; color: var(--text-3); margin-top: 2px; }
+  .top { border: 1px solid var(--rule); padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .top .name { font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+  .top .desc { font-size: 14px; color: var(--text-2); margin-top: 4px; max-width: 620px; line-height: 1.45; }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; }
+  .why > div { padding: 20px 24px 22px; border-left: 1px solid var(--rule); min-width: 0; }
+  .why > div:first-child { border-left: 0; padding-left: 40px; }
+  .why > div:last-child { padding-right: 40px; }
+  .why h5 { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+  .why p { font-size: 14px; color: var(--text-2); line-height: 1.5; }
   .top .right { text-align: right; }
   .top nav a { font-size: 14px; color: var(--text); margin-left: 20px; }
   .top nav a:first-child { margin-left: 0; }
   .top .asof { font-size: 12px; color: var(--text-3); margin-top: 6px; }
-  .ctx { font-size: 17px; color: var(--text-2); line-height: 1.5; margin-top: 16px; max-width: 780px; }
-  .hero .ctx { margin-top: 24px; font-size: 18px; }
+  .ctx { font-size: 16px; color: var(--text-2); line-height: 1.5; margin-top: 10px; max-width: 820px; }
+  .hero .ctx { margin-top: 16px; font-size: 17px; }
   .calc-m { display: none; }
   .cnum { cursor: pointer; text-decoration: underline dotted; text-decoration-color: #8A8A8A; text-decoration-thickness: 1px; text-underline-offset: .18em; border-radius: 2px; }
   .cnum:hover, .cnum[aria-expanded="true"] { text-decoration-color: currentColor; }
@@ -2476,25 +2482,25 @@ const ATHER_WATCH_DATA = {
 
   /* ---------- hero ---------- */
   .kicker { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .1em; font-weight: 500; }
-  .hero-nums { display: flex; align-items: flex-end; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
+  .hero-nums { display: flex; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
   .hero-nums .cap { font-size: 14px; color: var(--text-3); margin-top: 10px; }
-  .old { font-size: clamp(44px, 7vw, 84px); font-weight: 500; letter-spacing: -.05em; line-height: 1; color: var(--struck);
+  .old { font-size: clamp(40px, 6vw, 72px); font-weight: 500; letter-spacing: -.05em; line-height: 1; color: var(--struck);
     text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--struck); }
   .old a { border: 0; }
-  .now { font-size: clamp(104px, 17vw, 200px); font-weight: 500; letter-spacing: -.06em; line-height: .86; color: var(--accent); }
+  .now { font-size: clamp(96px, 13vw, 156px); font-weight: 500; letter-spacing: -.06em; line-height: .86; color: var(--accent); }
   .now a { border: 0; }
-  .hero-what { font-size: 17px; color: var(--text-2); margin-top: 20px; }
-  .bar { width: 72px; height: 6px; background: #111; margin: 48px 0 40px; }
-  .headline { font-size: 56px; font-weight: 400; letter-spacing: -.035em; line-height: 1.05; max-width: 920px; }
-  .g2 { display: grid; grid-template-columns: 1fr 1fr; margin-top: 64px; border-top: 1px solid var(--rule); }
-  .g2 > div { padding: 32px 32px 36px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
-  .g2 > div:nth-child(odd) { border-right: 1px solid var(--rule); }
-  .g2 > div:nth-child(even) { padding-left: 40px; padding-right: 0; }
-  .g2 .v { font-size: 64px; font-weight: 500; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
+  .hero-what { font-size: 16px; color: var(--text-2); margin-top: 14px; }
+  .bar { width: 72px; height: 6px; background: #111; margin: 28px 0 22px; }
+  .headline { font-size: 46px; font-weight: 400; letter-spacing: -.035em; line-height: 1.05; max-width: 920px; }
+  .g2 { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .g2 > div { padding: 22px 20px 22px; border-left: 1px solid var(--rule); min-width: 0; }
+  .g2 > div:first-child { border-left: 0; padding-left: 0; }
+  .g2 > div:last-child { padding-right: 0; }
+  .g2 .v { font-size: 40px; font-weight: 500; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
   .g2 .v a { border: 0; }
   .g2 .v.acc { color: var(--accent); }
-  .g2 .l { font-size: 17px; margin-top: 16px; }
-  .g2 .s { font-size: 14px; color: var(--text-3); margin-top: 2px; }
+  .g2 .l { font-size: 15px; margin-top: 10px; line-height: 1.3; }
+  .g2 .s { font-size: 13px; color: var(--text-3); margin-top: 4px; line-height: 1.35; }
   .punch { font-size: 40px; font-weight: 400; letter-spacing: -.025em; line-height: 1.15; margin-top: 56px; max-width: 960px; }
   .footline { font-size: 14px; color: var(--text-3); margin-top: 40px; }
 
@@ -2503,7 +2509,7 @@ const ATHER_WATCH_DATA = {
   .lede { font-size: 15px; color: var(--text-3); margin-top: 6px; }
 
   /* ---------- flags ---------- */
-  .flags { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 40px; }
+  .flags { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 24px; }
   .flag { padding: 0 20px; border-left: 1px solid var(--rule); min-width: 0; }
   .flag:first-child { padding-left: 0; border-left: 0; }
   .flag:last-child { padding-right: 0; }
@@ -2517,13 +2523,25 @@ const ATHER_WATCH_DATA = {
   .ft { font-size: 12px; color: var(--text-3); margin-top: 8px; line-height: 1.4; }
 
   /* ---------- charts ---------- */
-  .chart { margin-top: 56px; }
-  .chart + .chart { padding-top: 56px; border-top: 1px solid var(--rule); }
-  .chart h3 { font-size: 26px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+  .chart { margin-top: 24px; }
+  .chart + .chart { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--rule); }
+  .chart h3 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
   .chart .cap { font-size: 14px; color: var(--text-3); margin-top: 6px; }
-  .chart-box { position: relative; height: 340px; margin-top: 28px; }
+  .chart-box { position: relative; height: 280px; margin-top: 16px; }
   .chart-fallback { font-size: 14px; color: var(--text-3); padding: 40px 0; }
-  .srcline { font-size: 13px; color: var(--text-3); margin-top: 16px; line-height: 1.45; }
+  .srcline { font-size: 12px; color: var(--text-3); margin-top: 10px; line-height: 1.45; }
+  .subh { font-size: 22px; font-weight: 400; letter-spacing: -.02em; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .hold { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin-top: 16px; }
+  .hold h4 { font-size: 13px; font-weight: 500; color: var(--text-3); margin: 0 0 4px; }
+  .hn { font-size: 13px; color: var(--text-3); margin-top: 8px; }
+  details.all > summary { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; list-style: none; cursor: pointer; }
+  details.all > summary::-webkit-details-marker { display: none; }
+  section.more-wrap { padding-top: 24px; padding-bottom: 24px; }
+  details.all > summary .lede { margin-top: 4px; }
+  details.all > summary::after { content: "+"; font-size: 24px; color: var(--text-3); }
+  details.all[open] > summary::after { content: "−"; }
+  details.all > summary .lede { display: block; }
+  .all-body { margin-top: 20px; }
 
   /* ---------- details ---------- */
   details > summary { list-style: none; cursor: pointer; }
@@ -2535,7 +2553,7 @@ const ATHER_WATCH_DATA = {
   details.view[open] > summary { margin-bottom: 16px; }
   details.more { border-bottom: 1px solid var(--rule); }
   details.more:first-of-type { border-top: 1px solid var(--rule); }
-  details.more > summary { font-size: 20px; font-weight: 400; letter-spacing: -.01em; padding: 20px 0; display: flex; justify-content: space-between; }
+  details.more > summary { font-size: 17px; font-weight: 400; letter-spacing: -.01em; padding: 14px 0; display: flex; justify-content: space-between; }
   details.more > summary::after { content: "+"; color: var(--text-3); }
   details.more[open] > summary::after { content: "−"; }
   details.more > .body { padding: 0 0 32px; }
@@ -2561,27 +2579,32 @@ const ATHER_WATCH_DATA = {
   td { text-align: right; padding: 10px 0 10px 16px; border-bottom: 1px solid var(--rule); white-space: nowrap; color: var(--text-2); }
   th:first-child, td:first-child { text-align: left; padding-left: 0; }
   tr.hl td { color: var(--text); font-weight: 500; }
-  table.val { font-size: 17px; }
-  table.val td { padding: 16px 0 16px 16px; }
+  table.val { font-size: 16px; }
+  table.val td { padding: 12px 0 12px 16px; }
   table.val th { font-size: 13px; }
   table.val td:first-child { padding-left: 0; }
   td.acc, td.acc a { color: var(--accent-text); }
   .note { font-size: 14px; color: var(--text-3); margin-top: 16px; max-width: 860px; line-height: 1.5; }
 
-  footer.foot { border: 1px solid var(--rule); margin-top: 24px; font-size: 14px; color: var(--text-2); }
+  footer.foot { border: 1px solid var(--rule); margin-top: 16px; font-size: 14px; color: var(--text-2); }
   .fcols { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; }
-  .fcols > div { padding: 32px 28px; border-left: 1px solid var(--rule); min-width: 0; }
-  .fcols > div:first-child { border-left: 0; }
+  .fcols > div { padding: 24px 28px; border-left: 1px solid var(--rule); min-width: 0; }
+  .fcols > div:first-child { border-left: 0; padding-left: 40px; }
   .foot h5 { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--text); margin-bottom: 12px; }
   .foot p, .foot li { font-size: 13px; line-height: 1.5; color: var(--text-2); }
   .foot ul { list-style: none; }
   .foot li { margin: 4px 0; }
-  .fbase { border-top: 1px solid var(--rule); padding: 16px 28px; font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .fbase { border-top: 1px solid var(--rule); padding: 14px 40px; font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   /* ---------- mobile ---------- */
   @media (max-width: 760px) {
-    .wrap { padding: 12px 12px 40px; }
-    section, .hero { padding: 28px 18px; margin-top: 12px; }
+    .wrap { padding: 12px 12px 32px; }
+    section, .hero { padding: 24px 18px; margin-top: 12px; }
+    .why { grid-template-columns: 1fr; padding: 0; }
+    .why > div, .why > div:first-child, .why > div:last-child { border-left: 0; border-top: 1px solid var(--rule); padding: 16px 18px; }
+    .why > div:first-child { border-top: 0; }
+    .hold { grid-template-columns: 1fr; gap: 16px; }
+    .fcols > div:first-child { padding-left: 18px; }
     .top { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 18px; }
     .top .right { text-align: left; }
     .top nav a { margin-left: 14px; font-size: 13px; }
@@ -2590,29 +2613,30 @@ const ATHER_WATCH_DATA = {
     .fcols > div { border-left: 0; border-top: 1px solid var(--rule); padding: 20px 18px; }
     .fcols > div:first-child { border-top: 0; }
     .fbase { padding: 14px 18px; }
-    .hero-nums { gap: 14px; margin-top: 32px; flex-wrap: nowrap; }
+    .hero-nums { gap: 14px; flex-wrap: nowrap; }
     .old { font-size: 30px; text-decoration-thickness: 3px; }
     .now { font-size: 68px; }
     .hero-nums .cap { font-size: 12px; }
-    .headline { font-size: 34px; }
-    .bar { margin: 32px 0 28px; }
-    .g2 { margin-top: 40px; }
-    .g2 > div { padding: 20px 14px 22px 0; }
-    .g2 > div:nth-child(even) { padding-left: 16px; }
-    .g2 .v { font-size: 34px; }
+    .bar { margin: 22px 0 18px; }
+    .headline { font-size: 30px; }
+    .g2 { margin-top: 22px; grid-template-columns: 1fr 1fr; border-bottom: 0; }
+    .g2 > div, .g2 > div:first-child, .g2 > div:last-child { padding: 16px 12px 16px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+    .g2 > div:nth-child(even) { padding-left: 14px; padding-right: 0; border-left: 1px solid var(--rule); }
+    .g2 .v { font-size: 30px; }
     .g2 .l { font-size: 14px; margin-top: 10px; line-height: 1.3; }
     .g2 .s { font-size: 12px; line-height: 1.35; margin-top: 4px; }
     .punch { font-size: 26px; margin-top: 40px; }
     .footline { font-size: 12px; }
     h2 { font-size: 24px; }
-    .flags { grid-template-columns: 1fr; margin-top: 24px; }
-    .flag, .flag:first-child { padding: 20px 0; border-left: 0; border-top: 1px solid var(--rule); }
-    .flag:last-child { border-bottom: 1px solid var(--rule); }
-    .fv { font-size: 38px; }
+    .flags { grid-template-columns: 1fr 1fr; margin-top: 18px; border-bottom: 1px solid var(--rule); }
+    .flag, .flag:first-child, .flag:last-child { padding: 14px 10px 16px 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .flag:nth-child(even) { padding: 14px 0 16px 12px; border-left: 1px solid var(--rule); }
+    .flag:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .fv { font-size: 30px; }
     .chart h3 { font-size: 21px; }
-    .chart-box { height: 260px; }
+    .chart-box { height: 230px; }
     table.val { font-size: 13px; }
-    table.val td { padding: 14px 0 14px 6px; }
+    table.val td { padding: 10px 0 10px 6px; }
     table.val th { font-size: 11px; white-space: normal; padding-left: 6px; vertical-align: bottom; }
     table.val .calc { font-size: 9px; margin-left: 2px; }
     table.val th:first-child, table.val td:first-child { padding-left: 0; }
@@ -2625,39 +2649,37 @@ const ATHER_WATCH_DATA = {
 <div class="wrap">
 
   <header class="top">
-    <div><div class="name">Ather Watch</div><div class="desc" id="top-desc">Portfolio monitor · Ather Energy · NKSquared + Kamath Associates</div></div>
+    <div>
+      <h1 class="name">Ather Watch</h1>
+      <p class="desc">Proof of work for my NKSquared Fellowship (Portfolio &amp; Investments) application. It follows NKSquared and Kamath Associates' stake in Ather Energy using public data only.</p>
+    </div>
     <div class="right">
-      <nav><a href="#s-flags">Watch list</a><a href="#s-evidence">Evidence</a><a href="#s-valuation">Valuation</a><a href="#s-more">Data</a></nav>
+      <nav><a href="#s-evidence">Evidence</a><a href="#s-valuation">Valuation</a><a href="#s-flags">Watch list</a><a href="#s-more">Data</a></nav>
       <div class="asof" id="top-asof"></div>
       <div class="asof">Dotted numbers are calculated. Tap one to see how.</div>
     </div>
   </header>
 
+  <section class="why" id="s-why" aria-label="Why this page exists">
+    <div><h5>Why Ather</h5><p>It is a listed NKSquared and Kamath Associates holding with public sales every month and results every quarter, so it can be checked often. The open question: Ather keeps growing, but its share of the market is falling.</p></div>
+    <div><h5>Why it helps NKSquared</h5><p>NKSquared invests from Series A to pre-IPO, with EV among its focus areas (<a href="https://www.linkedin.com/company/nksquare" target="_blank" rel="noopener noreferrer">LinkedIn</a>), and its fellows support the portfolio (<a href="https://www.linkedin.com/posts/aseem-mehra_hiring-activity-7318958273733316610-2RWV" target="_blank" rel="noopener noreferrer">fellowship post</a>). This is that support for one holding.</p></div>
+    <div><h5>How it's built</h5><p>An update run each month and after results pulls the same public sources, and nothing changes until I review it. The same setup can cover other holdings where public data exists. <a href="https://app.notion.com/p/Ather-Watch-438d8264e0698102a947fdb80f339694" target="_blank" rel="noopener noreferrer">Method, data and update log</a></p></div>
+  </section>
+
   <div class="hero" id="hero">
-    <div class="kicker">Ather Energy · Portfolio monitor · NKSquared + Kamath Associates</div>
     <div class="hero-nums">
       <div><div class="old" id="h-old">n/a</div><div class="cap" id="h-old-cap"></div></div>
       <div><div class="now" id="h-now">n/a</div><div class="cap" id="h-now-cap"></div></div>
     </div>
     <div class="hero-what" id="h-what">Ather's share of electric two-wheeler registrations</div>
     <div class="bar" aria-hidden="true"></div>
-    <h1 class="headline">Ather is growing. Just slower than the market.</h1>
+    <h2 class="headline">Ather is growing. Just slower than the market.</h2>
     <p class="ctx" id="h-ctx"></p>
     <div class="g2" id="h-grid"></div>
-    <p class="punch" id="punch">What the data indicates: [computed from the checks below]</p>
-    <p class="ctx" id="punch-ctx"></p>
-    <p class="footline" id="h-foot"></p>
   </div>
-
-  <section id="s-flags">
-    <h2>What I'm watching</h2>
-    <p class="ctx" id="flags-lede">Five checks, computed from the data against fixed thresholds.</p>
-    <div class="flags" id="flags"></div>
-  </section>
 
   <section id="s-evidence">
     <h2>The evidence</h2>
-    <p class="ctx">Three charts behind the headline. Each one opens to its monthly or quarterly data, and every figure links to its source.</p>
     <div class="chart">
       <h3 id="t-c-share">Share has stayed below 16%.</h3>
       <div class="cap">Ather's share of electric two-wheeler registrations, % by month</div>
@@ -2685,18 +2707,25 @@ const ATHER_WATCH_DATA = {
   </section>
 
   <section id="s-valuation">
-    <h2>Valuation</h2>
-    <p class="lede" id="val-note">₹ cr</p>
+    <h2>Valuation and the position</h2>
     <p class="ctx" id="ctx-val"></p>
-    <div class="tscroll" style="margin-top:32px" id="peers"></div>
+    <p class="lede" id="val-note">₹ cr</p>
+    <div class="tscroll" style="margin-top:12px" id="peers"></div>
     <p class="note" id="peer-note"></p>
     <details class="view"><summary>View data</summary><div class="tscroll" id="peers-full"></div></details>
+    <div id="holding"></div>
   </section>
 
-  <section id="s-more">
-    <h2>Data and sources</h2>
-    <p class="ctx">The full Track 1 tables, every source link, the known gaps and the places where sources disagree.</p>
-    <div style="margin-top:24px">
+  <section id="s-flags">
+    <h2>What to watch next</h2>
+    <p class="ctx" id="flags-lede">Five checks, computed from the data against fixed thresholds.</p>
+    <div class="flags" id="flags"></div>
+  </section>
+
+  <section id="s-more" class="more-wrap">
+    <details class="all">
+      <summary><span><h2>Data and sources</h2><span class="lede">Full tables, every source link, known gaps and source disagreements</span></span></summary>
+      <div class="all-body">
       <details class="more"><summary>Registrations by brand</summary><div class="body">
         <p id="reg-note"></p>
         <div class="tscroll" style="margin-top:16px" id="t-reg"></div></div></details>
@@ -2705,19 +2734,19 @@ const ATHER_WATCH_DATA = {
         <h4>Revenue and profit, ₹ cr</h4><div class="tscroll" id="t-rev"></div>
         <h4 id="cap-rpv">Revenue per vehicle</h4><div class="tscroll" id="t-rpv"></div>
         <h4>Non-vehicle revenue and cash</h4><div class="tscroll" id="t-nv"></div></div></details>
-      <details class="more"><summary>Holding history</summary><div class="body" id="holding"></div></details>
       <details class="more"><summary id="sum-src">Sources</summary><div class="body" id="sources"></div></details>
       <details class="more"><summary id="sum-gaps">Gaps</summary><div class="body" id="gaps"></div></details>
       <details class="more"><summary id="sum-dis">Source disagreements</summary><div class="body" id="dis"></div></details>
-    </div>
+      </div>
+    </details>
   </section>
 
   <footer class="foot">
     <div class="fcols">
-      <div><h5>Ather Watch</h5><p>A public-data monitor of Ather Energy, tracking market share, profitability, valuation and the Kamath entities' stake.</p><p style="margin-top:10px">Prepared by Vipin Sharma.</p></div>
+      <div><h5>Ather Watch</h5><p>Prepared by Vipin Sharma for the NKSquared Fellowship (Portfolio &amp; Investments) application.</p><p style="margin-top:8px"><a href="https://app.notion.com/p/Ather-Watch-438d8264e0698102a947fdb80f339694" target="_blank" rel="noopener noreferrer">Method, data and update log</a></p></div>
       <div><h5>Data as of</h5><ul id="f-asof"></ul></div>
       <div><h5>Sources</h5><ul id="f-src"></ul></div>
-      <div><h5>Method</h5><p>Public data only. Dotted numbers are calculated from sourced inputs; tap one to see the formula, its inputs and their sources. Not investment advice.</p></div>
+      <div><h5>Method</h5><p>Public data only. The page shows what the numbers say and gives no buy, hold or sell view. Not investment advice.</p></div>
     </div>
     <div class="fbase"><span>Ather Watch · Single HTML file, charts by Chart.js</span><span id="f-base"></span></div>
   </footer>
@@ -3163,8 +3192,9 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     if (iaL == null || itL == null) return;
     const GCALC = "Units " + L[1] + " / units " + base[1];
     let lastTie = -1; months2.forEach(([mk], k) => { const a = idxOf(mk, "Ather"), t = idxOf(mk, "Industry Total"); if (k > 0 && a != null && t != null && a >= t) lastTie = k; });
-    let h = `Indexed to ${esc(base[1])}, Ather reached ${fmt(iaL, 0)}${calcTag(IDXCALC, idxCi(L[0], "Ather"))} in ${esc(L[1])} and the whole market ${fmt(itL, 0)}${calcTag(IDXCALC, idxCi(L[0], "Industry Total"))}.`;
-    if (lastTie > 0 && lastTie < months2.length - 1) h += ` Ather kept pace until ${esc(months2[lastTie][1])}. Since ${esc(months2[lastTie + 1][1])} the market's index has been higher every month.`;
+    let h0 = `Indexed to ${esc(base[1])}, Ather reached ${fmt(iaL, 0)}${calcTag(IDXCALC, idxCi(L[0], "Ather"))} in ${esc(L[1])} and the whole market ${fmt(itL, 0)}${calcTag(IDXCALC, idxCi(L[0], "Industry Total"))}.`;
+    let h = h0;
+    if (lastTie > 0 && lastTie < months2.length - 1) h = `Ather kept pace until ${esc(months2[lastTie][1])}. Since ${esc(months2[lastTie + 1][1])} the market has grown faster every month.`;
     document.getElementById("ctx-idx").innerHTML = h;
     if (peak && cur) document.getElementById("h-ctx").innerHTML = `Ather's monthly registrations grew ${fmt(iaL / 100, 1)}x${calcTag(GCALC, idxCi(L[0], "Ather"))} from ${esc(base[1])} to ${esc(L[1])}. The whole market grew ${fmt(itL / 100, 1)}x${calcTag(GCALC, idxCi(L[0], "Industry Total"))}. So Ather's share fell from a peak of ${link(fmtPct(peak.s.v), peak.s.src)} in ${esc(peak.l)} to ${link(fmtPct(cur.s.v), cur.s.src)} in ${esc(cur.l)}.`;
   })();
@@ -3249,21 +3279,21 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     const dPct = (L && P) ? L.pct - P.pct : null, dSh = (L && P) ? L.shares - P.shares : null;
     const row = (a, b, cls) => `<div class="ent${cls ? " " + cls : ""}"><span>${a}</span><span>${b}</span></div>`;
     const ent = fn => ENT.map(e => { const r = L && L.by[e]; return row(esc(e), r ? fn(e, r) : ND); }).join("");
-    let h = `<h4>Stake at ${esc(L ? L.key : ND)}, latest quarter filed</h4><div class="ents">` +
+    let h = `<h3 class="subh">The position</h3><div class="hold"><div><h4>Stake at ${esc(L ? L.key : ND)}, latest filed</h4><div class="ents">` +
       ent((e, r) => link(fmtPct(num(get(r, "% holding")), 2), src(r), holderOf(r) + " as filed") + " · " + fmt(num(get(r, "Shares"))) + " sh") +
       row("Combined", (L ? link(fmt(L.pct, 2) + "%", src(L.rows[0])) + calcTag(L.pctCalc, stakeCi(L)) + " · " + fmt(L.shares) + " sh" + calcTag("Sum of both entities' shares", stakeCi(L)) : ND), "tot") + `</div>`;
-    h += `<p style="margin-top:10px">${link("Separate filers", META.stake_owner_source, META.stake_owner_note || "")}; combined is their sum. ${esc(META.stake_owner_note || "")}</p>`;
-    h += `<p class="muted" style="margin-top:10px">Each entity is just above 1%. Holders below 1% are not named in shareholding filings, so the Dec 2026 filing may not show them.</p>`;
-    h += `<h4>Position value</h4><div class="ents">` + ent((e, r) => "₹" + fmt(num(get(r, "Shares")) * price / 1e7, 0) + " cr") +
+    const holdNote = `${link("Separate filers", META.stake_owner_source, META.stake_owner_note || "")}; combined is their sum. Each entity is just above 1%, and holders below 1% are not named in shareholding filings.`;
+    h += `</div><div><h4>Position value</h4><div class="ents">` + ent((e, r) => "₹" + fmt(num(get(r, "Shares")) * price / 1e7, 0) + " cr") +
       row("Combined", (value == null ? ND : "₹" + fmt(value, 0) + " cr") + calcTag("Shares held x Ather share price / 1,00,00,000", { inputs: [["Combined shares, " + (L ? L.key : ""), fmt(L ? L.shares : null), L ? src(L.rows[0]) : null], ["Ather share price, " + pdate, "₹" + fmt(price, 2), atherPeer ? src(atherPeer) : null]] }), "tot") + `</div>`;
-    h += `<p style="margin-top:10px">${fmt(L ? L.shares : null)} shares (${esc(L ? L.key : "")}) x ${link("₹" + fmt(price, 2), atherPeer ? src(atherPeer) : null)} (${esc(pdate)})</p>`;
-    h += `<h4>Change vs last quarter</h4><div class="ents">` + ent((e, r) => { const p = P && P.by[e]; return p ? signed(num(get(r, "Shares")) - num(get(p, "Shares")), 0) + " sh" : ND; }) +
+    h += `<p class="hn">At ${link("₹" + fmt(price, 2), atherPeer ? src(atherPeer) : null)} a share (${esc(pdate)})</p>`;
+    h += `</div><div><h4>Change vs last quarter</h4><div class="ents">` + ent((e, r) => { const p = P && P.by[e]; return p ? signed(num(get(r, "Shares")) - num(get(p, "Shares")), 0) + " sh" : ND; }) +
       row("Combined", signed(dPct, 2, " pp") + calcTag("Combined % holding latest quarter end - previous quarter end", dCi(L, P)) + " · " + (dSh == null ? ND : signed(dSh, 0) + " sh"), "tot") + `</div>`;
-    h += `<p style="margin-top:10px">${dSh == null ? "No prior quarter" : "Compared with " + esc(P.key)}. ${esc(META.stake_pending_note || "")}</p>`;
-    h += `<h4>Every filing since listing</h4><div class="tscroll">` + table(["Filing", "NKSquared shares", "NKSquared %", "Kamath Associates shares", "Kamath Associates %", "Combined shares", "Combined %"],
+    h += `<p class="hn">${dSh == null ? "No prior quarter" : "Compared with " + esc(P.key)}</p></div></div>`;
+    h += `<p class="note">${holdNote} ${esc(META.stake_pending_note || "")}</p>`;
+    h += `<details class="view"><summary>Every filing since listing</summary><div class="tscroll">` + table(["Filing", "NKSquared shares", "NKSquared %", "Kamath Associates shares", "Kamath Associates %", "Combined shares", "Combined %"],
       nkAll.map(g => [link(esc(g.qe ? g.key : g.key + " (interim, not a quarter end)"), src(g.rows[0]), notesOf(g.rows[0])),
         ...ENT.flatMap(e => { const r = g.by[e]; return r ? [link(fmt(num(get(r, "Shares"))), src(r)), link(fmtPct(num(get(r, "% holding")), 2), src(r))] : [ND, ND]; }),
-        fmt(g.shares) + calcTag("Sum of both entities' shares", stakeCi(g)), fmtPct(g.pct, 2) + calcTag(g.pctCalc, stakeCi(g))]), nkAll.length - 1) + `</div>`;
+        fmt(g.shares) + calcTag("Sum of both entities' shares", stakeCi(g)), fmtPct(g.pct, 2) + calcTag(g.pctCalc, stakeCi(g))]), nkAll.length - 1) + `</div></details>`;
     document.getElementById("holding").innerHTML = h;
   })();
 
@@ -3299,7 +3329,6 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   (function () {
     const asof = dateLc(META.as_of);
     setText("top-asof", "Data as of " + asof);
-    if (META.ticker) setText("top-desc", `Portfolio monitor · ${META.company || "Ather Energy"} (${META.ticker}) · NKSquared + Kamath Associates`);
     const Ls = nkQ[nkQ.length - 1];
     const items = [latestM ? ["Registrations", latestM[1]] : null, latestQ ? ["Results", latestQ.q] : null,
       window.__PDTXT__ ? ["Prices", window.__PDTXT__] : null, Ls ? ["Shareholding", dateLc(Ls.key)] : null].filter(Boolean);
@@ -3309,7 +3338,7 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
       "Ather results filings and investor decks (BSE)",
       "Shareholding pattern filings (BSE) and the RHP (SEBI)",
       "Peer prices and financials (Screener)"].map(t => `<li>${esc(t)}</li>`).join("") +
-      `<li><a href="#s-more" onclick="var d=document.getElementById('sum-src').parentElement; d.open=true;">All ${window.__NSRC__ || ""} sources</a></li>`;
+      `<li><a href="#s-more" onclick="var d=document.getElementById('sum-src').parentElement; d.open=true; d.closest('details.all').open=true;">All ${window.__NSRC__ || ""} sources</a></li>`;
     setText("f-base", "Data as of " + asof);
   })();
 
