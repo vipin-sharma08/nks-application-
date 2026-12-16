@@ -2453,6 +2453,13 @@ const ATHER_WATCH_DATA = {
   .why > div:last-child { padding-right: 40px; }
   .why h5 { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
   .why p { font-size: 14px; color: var(--text-2); line-height: 1.5; }
+  .why a.nlink { display: inline-block; font-weight: 700; color: #E5412D; text-decoration: none; white-space: nowrap; padding-bottom: 1px;
+    background: linear-gradient(#E5412D, #E5412D) left bottom / 0% 2px no-repeat; animation: nl-line 2.8s ease-in-out infinite; }
+  .why a.nlink::after { content: "\2192"; display: inline-block; margin-left: 5px; animation: nl-nudge 1.4s ease-in-out infinite; }
+  .why a.nlink:hover, .why a.nlink:focus-visible { background-size: 100% 2px; animation: none; }
+  @keyframes nl-line { 0% { background-size: 0% 2px; background-position: left bottom; } 45%, 55% { background-size: 100% 2px; background-position: left bottom; } 56% { background-position: right bottom; } 100% { background-size: 0% 2px; background-position: right bottom; } }
+  @keyframes nl-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { .why a.nlink { animation: none; background-size: 100% 2px; } .why a.nlink::after { animation: none; } }
   .top .right { text-align: right; }
   .top nav.idx { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; }
   .top nav a { font-size: 14px; color: var(--text); }
@@ -2683,7 +2690,7 @@ const ATHER_WATCH_DATA = {
 
   <section class="why" id="s-why" aria-label="Why this page exists">
     <div><h5>Why Ather</h5><p>It is a listed NKSquared and Kamath Associates holding with public sales every month and results every quarter, so it can be checked often. The open question: Ather keeps growing, but its share of the market is falling.</p></div>
-    <div><h5>How it's built</h5><p>An update run each month and after results pulls the same public sources, and nothing changes until I review it. The same setup can cover other holdings where public data exists. <a href="https://sage-sousaphone-cae.notion.site/ATHERENERG-Watch-438d8264e0698102a947fdb80f339694" target="_blank" rel="noopener noreferrer">Method, data and update log</a></p></div>
+    <div><h5>How it's built</h5><p>An update run each month and after results pulls the same public sources, and nothing changes until I review it. The same setup can cover other holdings where public data exists. <a class="nlink" href="https://sage-sousaphone-cae.notion.site/ATHERENERG-Watch-438d8264e0698102a947fdb80f339694" target="_blank" rel="noopener noreferrer">Method, data and update log</a></p></div>
   </section>
 
   <section id="s-evidence">
