@@ -2670,8 +2670,7 @@ const ATHER_WATCH_DATA = {
     <p class="lede" id="val-note">₹ cr</p>
     <p class="ctx" id="ctx-val"></p>
     <div class="tscroll" style="margin-top:32px" id="peers"></div>
-    <p class="note" id="peer-note-2"></p>
-    <p class="note" id="peer-note" style="margin-top:8px"></p>
+    <p class="note" id="peer-note"></p>
     <details class="view"><summary>View data</summary><div class="tscroll" id="peers-full"></div></details>
   </section>
 
@@ -2895,7 +2894,7 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   const crFmt = v => v == null ? ND : "₹" + fmt(v, srcDp(v)) + " cr";
   const dateLc = iso => { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? (+m[3]) + " " + MONN[+m[2] - 1] + " " + m[1] : String(iso || ""); };
   function table(headers, rows, hlIndex, cls) {
-    return `<table${cls ? ` class="${cls}"` : ""}><thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+    return `<table${cls ? ` class="${cls}"` : ""}><thead><tr>${headers.map(h => `<th>${typeof h === "object" && h ? h.html : esc(h)}</th>`).join("")}</tr></thead><tbody>${
       rows.map((r, i) => `<tr${i === hlIndex ? ' class="hl"' : ""}>${r.map(c => typeof c === "object" && c ? `<td class="${c.cls}">${c.html}</td>` : `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
 
@@ -3065,17 +3064,19 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
       return { r, s: src(r), mc, nd, ev, evCalc, ttm, evs, evsCalc };
     });
     const hl = PV.findIndex(r => brandOf(get(r, "Company")) === "Ather");
-    const evsCell = c => link(c.evs == null ? ND : fmt(c.evs, 1) + "x", c.s) + calcTag(c.evsCalc || "EV / TTM revenue");
-    const marg = c => link(fmtPct(num(get(c.r, "TTM EBITDA margin %"))), c.s) + calcTag("TTM operating profit (ex other income) / TTM revenue");
-    document.getElementById("peers").innerHTML = table(["Company", "Market cap (₹ cr)", "EV / sales", "TTM EBITDA margin"],
+    const evsCell = c => link(c.evs == null ? ND : fmt(c.evs, 1) + "x", c.s);
+    const marg = c => link(fmtPct(num(get(c.r, "TTM EBITDA margin %"))), c.s);
+    const hc = (t, f) => ({ html: esc(t) + calcTag(f) });
+    const evCalcF = calc.map(c => c.evCalc).find(Boolean);
+    document.getElementById("peers").innerHTML = table(["Company", "Market cap (₹ cr)", hc("EV / sales", "EV / TTM revenue"), hc("TTM EBITDA margin", "TTM operating profit (ex other income) / TTM revenue")],
       calc.map((c, i) => [link(esc(get(c.r, "Company")), c.s, notesOf(c.r)), link(fmt(c.mc), c.s), i === hl ? { cls: "acc", html: evsCell(c) } : evsCell(c), marg(c)]), hl, "val");
-    document.getElementById("peers-full").innerHTML = table(["Company", "Share price", "Date", "Market cap", "Net debt / (cash)", "EV", "TTM revenue", "EV/Sales", "TTM EBITDA margin"],
+    document.getElementById("peers-full").innerHTML = table(["Company", "Share price", "Date", "Market cap", hc("Net debt / (cash)", "Borrowings - cash equivalents - investments"), evCalcF ? hc("EV", evCalcF) : "EV", "TTM revenue", hc("EV/Sales", "EV / TTM revenue"), hc("TTM EBITDA margin", "TTM operating profit (ex other income) / TTM revenue")],
       calc.map(c => [link(esc(get(c.r, "Company")), c.s, notesOf(c.r)), link("₹" + fmt(num(get(c.r, "Share price")), 2), c.s), esc(get(c.r, "Date") || ND),
-        link(fmt(c.mc), c.s), link(c.nd == null ? ND : c.nd < 0 ? "(" + fmt(-c.nd) + ")" : fmt(c.nd), c.s, "Net debt; (brackets) = net cash. Borrowings - cash - investments") + calcTag("Borrowings - cash equivalents - investments"),
-        link(fmt(c.ev), c.s) + (c.evCalc ? calcTag(c.evCalc) : ""), link(fmt(c.ttm), c.s), evsCell(c), marg(c)]), hl);
+        link(fmt(c.mc), c.s), link(c.nd == null ? ND : c.nd < 0 ? "(" + fmt(-c.nd) + ")" : fmt(c.nd), c.s, "Net debt; (brackets) = net cash. Borrowings - cash - investments"),
+        link(fmt(c.ev), c.s), link(fmt(c.ttm), c.s), evsCell(c), marg(c)]), hl);
     const comments = PV.map(r => get(r, "Comment")).filter(Boolean);
-    setText("peer-note", comments.length ? comments.join(" ") : (META.peer_note || ""));
-    setText("peer-note-2", "Peer EV/Sales uses consolidated figures incl. finance arms; TVS, Bajaj and Hero are mostly ICE. Read as context, not a like-for-like multiple.");
+    const pn = comments.length ? comments.join(" ") : (META.peer_note || "");
+    setText("peer-note", (pn ? pn + " " : "") + "Peer figures are consolidated, including finance arms, so read them as context, not a like-for-like multiple.");
     const pd = String(get(atherPeer || {}, "Date") || ""), pdm = pd.match(/^(\d{4}-\d{2}-\d{2})\s*(.*)$/);
     const pdTxt = pdm ? dateLc(pdm[1]) + (pdm[2] ? ", " + pdm[2].toUpperCase() : "") : pd;
     if (atherPeer) document.getElementById("val-note").innerHTML = `Market cap in ₹ cr · ${link("Prices", src(atherPeer))} as of ${esc(pdTxt)}`;
