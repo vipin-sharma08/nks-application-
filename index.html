@@ -2447,7 +2447,7 @@ const ATHER_WATCH_DATA = {
   .top { border: 1px solid var(--rule); padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
   .top .name { font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
   .top .desc { font-size: 14px; color: var(--text-2); margin-top: 4px; max-width: 620px; line-height: 1.45; }
-  .why { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; }
+  .why { display: grid; grid-template-columns: repeat(2, 1fr); padding: 0; }
   .why > div { padding: 20px 24px 22px; border-left: 1px solid var(--rule); min-width: 0; }
   .why > div:first-child { border-left: 0; padding-left: 40px; }
   .why > div:last-child { padding-right: 40px; }
@@ -2517,8 +2517,7 @@ const ATHER_WATCH_DATA = {
   .flags { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 24px; }
   .flag { padding: 0 20px; border-left: 1px solid var(--rule); min-width: 0; display: flex; flex-direction: column; }
   .flag .fl { min-height: 2.7em; }
-  .flag .fw { min-height: 2.8em; }
-  .flag .ft:last-child { margin-top: auto; padding-top: 10px; }
+  .flag .ft:last-child { padding-top: 4px; }
   .flag:first-child { padding-left: 0; border-left: 0; }
   .flag:last-child { padding-right: 0; }
   .st { text-transform: uppercase; font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--text-3); }
@@ -2546,8 +2545,9 @@ const ATHER_WATCH_DATA = {
   details.all > summary::-webkit-details-marker { display: none; }
   section.more-wrap { padding-top: 24px; padding-bottom: 24px; }
   details.all > summary .lede { margin-top: 4px; }
-  details.all > summary::after { content: "+"; font-size: 24px; color: var(--text-3); }
-  details.all[open] > summary::after { content: "−"; }
+  details.all > summary::after { content: "Show all data +"; flex: none; font-size: 14px; color: var(--text); border: 1px solid var(--text); padding: 8px 14px; white-space: nowrap; align-self: center; }
+  details.all[open] > summary::after { content: "Hide data −"; }
+  details.all > summary:hover::after { background: var(--text); color: #fff; }
   details.all > summary .lede { display: block; }
   .all-body { margin-top: 20px; }
 
@@ -2637,12 +2637,10 @@ const ATHER_WATCH_DATA = {
     .punch { font-size: 26px; margin-top: 40px; }
     .footline { font-size: 12px; }
     h2 { font-size: 24px; }
-    .flags { grid-template-columns: 1fr 1fr; margin-top: 18px; border-bottom: 1px solid var(--rule); }
-    .flag, .flag:first-child, .flag:last-child { padding: 14px 10px 16px 0; border-left: 0; border-top: 1px solid var(--rule); }
-    .flag .fl, .flag .fw { min-height: 0; }
-    .flag:nth-child(even) { padding: 14px 0 16px 12px; border-left: 1px solid var(--rule); }
-    .flag:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .fv { font-size: 30px; }
+    .flags { grid-template-columns: 1fr; margin-top: 18px; border-bottom: 1px solid var(--rule); }
+    .flag, .flag:first-child, .flag:last-child { display: grid; grid-template-columns: 112px 1fr; column-gap: 14px; padding: 16px 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .flag .fl { min-height: 0; margin-top: 0; }
+    .fv { font-size: 26px; margin-top: 6px; }
     .chart h3 { font-size: 21px; }
     .chart-box { height: 230px; }
     table.val { font-size: 13px; }
@@ -2670,12 +2668,6 @@ const ATHER_WATCH_DATA = {
     </div>
   </header>
 
-  <section class="why" id="s-why" aria-label="Why this page exists">
-    <div><h5>Why Ather</h5><p>It is a listed NKSquared and Kamath Associates holding with public sales every month and results every quarter, so it can be checked often. The open question: Ather keeps growing, but its share of the market is falling.</p></div>
-    <div><h5>Why it helps NKSquared</h5><p>NKSquared invests from Series A to pre-IPO, with EV among its focus areas (<a href="https://www.linkedin.com/company/nksquare" target="_blank" rel="noopener noreferrer">LinkedIn</a>), and its fellows support the portfolio (<a href="https://www.linkedin.com/posts/aseem-mehra_hiring-activity-7318958273733316610-2RWV" target="_blank" rel="noopener noreferrer">fellowship post</a>). This is that support for one holding.</p></div>
-    <div><h5>How it's built</h5><p>An update run each month and after results pulls the same public sources, and nothing changes until I review it. The same setup can cover other holdings where public data exists. <a href="https://app.notion.com/p/Ather-Watch-438d8264e0698102a947fdb80f339694" target="_blank" rel="noopener noreferrer">Method, data and update log</a></p></div>
-  </section>
-
   <div class="hero" id="hero">
     <div class="co"><div class="co-n" id="h-co">Ather Energy</div><div class="co-t" id="h-tk">NSE: ATHERENERG</div></div>
     <div class="hero-nums">
@@ -2688,6 +2680,11 @@ const ATHER_WATCH_DATA = {
     <p class="ctx" id="h-ctx"></p>
     <div class="g2" id="h-grid"></div>
   </div>
+
+  <section class="why" id="s-why" aria-label="Why this page exists">
+    <div><h5>Why Ather</h5><p>It is a listed NKSquared and Kamath Associates holding with public sales every month and results every quarter, so it can be checked often. The open question: Ather keeps growing, but its share of the market is falling.</p></div>
+    <div><h5>How it's built</h5><p>An update run each month and after results pulls the same public sources, and nothing changes until I review it. The same setup can cover other holdings where public data exists. <a href="https://app.notion.com/p/Ather-Watch-438d8264e0698102a947fdb80f339694" target="_blank" rel="noopener noreferrer">Method, data and update log</a></p></div>
+  </section>
 
   <section id="s-evidence">
     <h2>The evidence</h2>
@@ -2852,6 +2849,7 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
         (c.assumption ? `<p class="cp-a"><b>Assumption:</b> ${pe(c.assumption)}</p>` : "") +
         (c.note ? `<p class="cp-n">${pe(c.note)}</p>` : "") +
         `<button type="button" class="cp-x" aria-label="Close">×</button>`;
+      if (window.__fmtDates__) window.__fmtDates__(pop);
       if (openBtn) openBtn.setAttribute("aria-expanded", "false");
       openBtn = btn; btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-controls", "calc-pop");
       pop.hidden = false; place(btn); pop.focus({ preventScroll: true });
@@ -2867,6 +2865,13 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
       if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (openBtn === b && pop && !pop.hidden) close(true); else open(b); }
     });
     // Turn each marker into a tappable number: the number just before the marker becomes the trigger.
+    window.__fmtDates__ = function (root) {
+      const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const re = /\b(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/g;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      const nodes = []; while (w.nextNode()) if (/\d{4}-\d{2}-\d{2}/.test(w.currentNode.nodeValue)) nodes.push(w.currentNode);
+      nodes.forEach(n => { n.nodeValue = n.nodeValue.replace(re, (m, y, mo, d, t) => (+mo >= 1 && +mo <= 12) ? `${+d} ${M[+mo - 1]} ${y}${t ? ", " + t : ""}` : m); });
+    };
     window.__enhanceCalc__ = function () {
       const C = window.__CALC__ || [];
       const NUM = /((?:[+\-−–]\s?)?₹?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|x|pp|bps|cr|sh))?)(\s*)$/;
@@ -3141,11 +3146,11 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
       why: nv == null ? "Input not disclosed" : `${latestQ.q}; ${nv0 == null ? "no prior quarter" : signed(nv - nv0, 1, " pp") + " vs last quarter"}` });
     document.getElementById("flags").innerHTML = flags.map(f => `
       <div class="flag ${STW[f.status][1]}" data-status="${f.status}">
-        <div class="st">${STW[f.status][0]}</div>
-        <div class="fv">${link(f.disp, f.src)}${f.calc ? calcTag(f.calc, f.ci) : ""}</div>
-        <div class="fl">${esc(f.metric)}</div>
+        <div class="fh"><div class="st">${STW[f.status][0]}</div>
+        <div class="fv">${link(f.disp, f.src)}${f.calc ? calcTag(f.calc, f.ci) : ""}</div></div>
+        <div class="fb"><div class="fl">${esc(f.metric)}</div>
         <div class="fw">${f.whyHtml || esc(f.why)}</div>${f.sub ? `<div class="ft">${esc(f.sub)}</div>` : ""}
-        <div class="ft">${f.thr}</div>
+        <div class="ft">${f.thr}</div></div>
       </div>`).join("");
     const bad = flags.filter(f => f.status === "amber" || f.status === "red");
     const NW = ["None", "One", "Two", "Three", "Four", "Five"];
@@ -3255,7 +3260,7 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
         link(fmt(c.ev), c.s), link(fmt(c.ttm), c.s), evsCell(c), marg(c)]), hl);
     const comments = PV.map(r => get(r, "Comment")).filter(Boolean);
     const pn = comments.length ? comments.join(" ") : (META.peer_note || "");
-    setText("peer-note", (pn ? pn + " " : "") + "Peer figures are consolidated, including finance arms, so read them as context, not a like-for-like multiple.");
+    setText("peer-note", "TVS, Bajaj and Hero still sell mostly petrol vehicles and their figures include finance arms, so read their multiples as context, not a like-for-like comparison.");
     const pd = String(get(atherPeer || {}, "Date") || ""), pdm = pd.match(/^(\d{4}-\d{2}-\d{2})\s*(.*)$/);
     const pdTxt = pdm ? dateLc(pdm[1]) + (pdm[2] ? ", " + pdm[2].toUpperCase() : "") : pd;
     if (atherPeer) document.getElementById("val-note").innerHTML = `Market cap in ₹ cr · ${link("Prices", src(atherPeer))} as of ${esc(pdTxt)}`;
@@ -3355,6 +3360,7 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   })();
 
   if (window.__enhanceCalc__) window.__enhanceCalc__();
+  if (window.__fmtDates__) window.__fmtDates__(document.body);
 
   /* ---------- charts ---------- */
   if (typeof Chart === "undefined") {
