@@ -2453,7 +2453,25 @@ const ATHER_WATCH_DATA = {
   .top .asof { font-size: 12px; color: var(--text-3); margin-top: 6px; }
   .ctx { font-size: 17px; color: var(--text-2); line-height: 1.5; margin-top: 16px; max-width: 780px; }
   .hero .ctx { margin-top: 24px; font-size: 18px; }
-  .calc { font-size: 11px; font-weight: 400; color: var(--text-3); margin-left: 6px; letter-spacing: .02em; cursor: help; vertical-align: super; line-height: 0; }
+  .calc-m { display: none; }
+  .cnum { cursor: pointer; text-decoration: underline dotted; text-decoration-color: #8A8A8A; text-decoration-thickness: 1px; text-underline-offset: .18em; border-radius: 2px; }
+  .cnum:hover, .cnum[aria-expanded="true"] { text-decoration-color: currentColor; }
+  .cnum:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .old .cnum, .now .cnum { text-decoration: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .calc-pop { position: absolute; z-index: 60; width: max-content; max-width: min(340px, calc(100vw - 16px)); background: #fff; color: var(--text); border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,.08); padding: 12px 14px 12px; font-size: 13px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-align: left; text-transform: none; white-space: normal; }
+  .calc-pop[hidden] { display: none; }
+  .calc-pop:focus { outline: none; }
+  .calc-pop .cp-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); margin: 0 28px 6px 0; }
+  .calc-pop .cp-f { margin: 0; }
+  .calc-pop ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  .calc-pop li { margin: 2px 0; color: var(--text-2, #4A4A4A); }
+  .calc-pop li b { font-weight: 500; color: var(--text); }
+  .calc-pop .cp-a, .calc-pop .cp-n { margin: 8px 0 0; color: var(--text-2, #4A4A4A); }
+  .calc-pop .cp-a b { font-weight: 500; color: var(--accent-text); }
+  .calc-pop .cp-x { position: absolute; top: 4px; right: 4px; font: inherit; font-size: 18px; line-height: 1; padding: 6px 8px; background: none; border: 0; color: var(--text-3); cursor: pointer; }
+  .calc-pop .cp-x:hover { color: var(--text); }
+  .calc-pop .cp-x:focus-visible { outline: 2px solid var(--text); }
   .muted { color: var(--text-3); }
 
   /* ---------- hero ---------- */
@@ -2611,6 +2629,7 @@ const ATHER_WATCH_DATA = {
     <div class="right">
       <nav><a href="#s-flags">Watch list</a><a href="#s-evidence">Evidence</a><a href="#s-valuation">Valuation</a><a href="#s-more">Data</a></nav>
       <div class="asof" id="top-asof"></div>
+      <div class="asof">Dotted numbers are calculated. Tap one to see how.</div>
     </div>
   </header>
 
@@ -2698,7 +2717,7 @@ const ATHER_WATCH_DATA = {
       <div><h5>Ather Watch</h5><p>A public-data monitor of Ather Energy, tracking market share, profitability, valuation and the Kamath entities' stake.</p><p style="margin-top:10px">Prepared by Vipin Sharma.</p></div>
       <div><h5>Data as of</h5><ul id="f-asof"></ul></div>
       <div><h5>Sources</h5><ul id="f-src"></ul></div>
-      <div><h5>Method</h5><p>Public data only. Figures marked calc are derived from sourced inputs; hover for the formula. Not investment advice.</p></div>
+      <div><h5>Method</h5><p>Public data only. Dotted numbers are calculated from sourced inputs; tap one to see the formula, its inputs and their sources. Not investment advice.</p></div>
     </div>
     <div class="fbase"><span>Ather Watch · Single HTML file, charts by Chart.js</span><span id="f-base"></span></div>
   </footer>
@@ -2762,7 +2781,82 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   if (META.percent_as_fraction) ["Monthly_Registrations", "Quarterly_Financials", "Peers_Valuation", "NKSquared_Stake"].forEach(t => {
     D[t] = (D[t] || []).map(r => { const o = Object.assign({}, r); Object.keys(o).forEach(k => { if (k.includes("%")) { const n = num(o[k]); if (n != null) o[k] = n * 100; } }); return o; });
   });
-  const calcTag = f => `<span class="calc" title="${esc("Calculated: " + f)}">calc</span>`;
+  // "calc" is a button: tap or click shows how the figure is worked out, its inputs with source links, and any assumption.
+  const CALC = []; window.__CALC__ = CALC;
+  const calcTag = (f, o) => { o = o || {};
+    const i = CALC.push({ f: String(f || ""), inputs: (o.inputs || []).filter(Boolean), assumption: o.assumption || "", note: o.note || "" }) - 1;
+    return `<span class="calc-m" data-ci="${i}"></span>`; };
+  (function () {
+    if (window.__CALC_INIT__) return; window.__CALC_INIT__ = true;
+    const pe = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const okUrl = u => typeof u === "string" && /^https?:\/\//i.test(u.trim());
+    const srcName = u => { let h = ""; try { h = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; }
+      return /bseindia/.test(h) ? "BSE filing" : /screener/.test(h) ? "Screener" : /evfy/.test(h) ? "EVFY" : /autocarpro/.test(h) ? "Autocar Professional" : /newsbytes/.test(h) ? "NewsBytes" : /sebi/.test(h) ? "SEBI" : h; };
+    const words = f => String(f).replace(/ x /g, " × ").replace(/ \/ /g, " ÷ ");
+    let pop = null, openBtn = null;
+    function close(refocus) { if (!pop || pop.hidden) return; pop.hidden = true; if (openBtn) { openBtn.setAttribute("aria-expanded", "false"); if (refocus) openBtn.focus(); } openBtn = null; }
+    function place(btn) {
+      const r = btn.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+      let left = r.left + window.scrollX - 8; left = Math.max(window.scrollX + 8, Math.min(left, window.scrollX + vw - w - 8));
+      let top = r.bottom + window.scrollY + 8;
+      if (r.bottom + pop.offsetHeight + 16 > window.innerHeight && r.top - pop.offsetHeight - 8 > 0) top = r.top + window.scrollY - pop.offsetHeight - 8;
+      pop.style.left = left + "px"; pop.style.top = top + "px";
+    }
+    function open(btn) {
+      const c = (window.__CALC__ || [])[+btn.dataset.ci]; if (!c) return;
+      if (!pop) { pop = document.createElement("div"); pop.className = "calc-pop"; pop.id = "calc-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "How this figure is calculated"); pop.tabIndex = -1; pop.hidden = true; document.body.appendChild(pop); }
+      const inputs = c.inputs;
+      const li = ([l, v, u]) => `<li>${pe(l)}: ${okUrl(u) ? `<a href="${pe(u)}" target="_blank" rel="noopener noreferrer">${pe(v)}</a>${l === "Inputs from" ? "" : ` <span class="muted">(${pe(srcName(u))})</span>`}` : `<b>${pe(v)}</b>`}</li>`;
+      pop.innerHTML = `<div class="cp-h">How it's calculated</div><p class="cp-f">${pe(words(c.f))}</p>` +
+        (inputs.length ? `<ul>${inputs.map(li).join("")}</ul>` : "") +
+        (c.assumption ? `<p class="cp-a"><b>Assumption:</b> ${pe(c.assumption)}</p>` : "") +
+        (c.note ? `<p class="cp-n">${pe(c.note)}</p>` : "") +
+        `<button type="button" class="cp-x" aria-label="Close">×</button>`;
+      if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+      openBtn = btn; btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-controls", "calc-pop");
+      pop.hidden = false; place(btn); pop.focus({ preventScroll: true });
+    }
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest(".cnum");
+      if (b) { e.preventDefault(); e.stopPropagation(); if (openBtn === b && pop && !pop.hidden) close(false); else open(b); return; }
+      if (pop && !pop.hidden) { if (e.target.closest(".cp-x")) { close(true); return; } if (!pop.contains(e.target)) close(false); }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && pop && !pop.hidden) { e.preventDefault(); close(true); return; }
+      const b = e.target.closest && e.target.closest(".cnum");
+      if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); if (openBtn === b && pop && !pop.hidden) close(true); else open(b); }
+    });
+    // Turn each marker into a tappable number: the number just before the marker becomes the trigger.
+    window.__enhanceCalc__ = function () {
+      const C = window.__CALC__ || [];
+      const NUM = /((?:[+\-−–]\s?)?₹?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|x|pp|bps|cr|sh))?)(\s*)$/;
+      document.querySelectorAll("span.calc-m").forEach(m => {
+        const c = C[+m.dataset.ci]; if (!c) return;
+        let prev = m.previousSibling;
+        while (prev && prev.nodeType === 3 && !prev.textContent.trim()) prev = prev.previousSibling;
+        if (prev && prev.nodeType === 1 && prev.classList.contains("basis")) { prev = prev.previousSibling; }
+        const b = document.createElement("span");
+        b.className = "cnum"; b.dataset.ci = m.dataset.ci; b.tabIndex = 0;
+        b.setAttribute("role", "button"); b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+        if (prev && prev.nodeType === 1 && (prev.tagName === "A" || prev.tagName === "SPAN") && /\d/.test(prev.textContent)) {
+          const h = prev.getAttribute("href");
+          if (okUrl(h) && !c.inputs.some(x => okUrl(x[2]))) c.inputs.push(["Inputs from", srcName(h), h]);
+          b.innerHTML = prev.innerHTML; prev.replaceWith(b);
+        } else if (prev && prev.nodeType === 3) {
+          const t = prev.textContent, mm = t.match(NUM);
+          if (mm && /\d/.test(mm[1])) { prev.textContent = t.slice(0, t.length - mm[0].length); b.textContent = mm[1].trim(); prev.after(b); if (mm[2]) b.after(document.createTextNode(mm[2])); }
+          else if (m.parentElement && m.parentElement.tagName === "TH") { b.textContent = t.trim(); prev.replaceWith(b); if (!c.inputs.length) c.inputs.push(["Inputs", "each row's linked source in this table", null]); }
+          else return;
+        } else return;
+        if (!c.inputs.some(x => okUrl(x[2]))) { const box = b.closest("td,.fv,.v,p,li,div"); const a = box && box.querySelector("a[href]"); if (a && okUrl(a.getAttribute("href"))) c.inputs.push(["Inputs from", srcName(a.getAttribute("href")), a.getAttribute("href")]); }
+        b.insertAdjacentHTML("beforeend", '<span class="sr-only"> (how it is calculated)</span>');
+        m.remove();
+      });
+    };
+    document.addEventListener("focusin", e => { if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== openBtn) close(false); });
+    window.addEventListener("resize", () => close(false));
+  })();
+  const ciQ = (x, fields) => ({ inputs: x ? fields.map(([lab, f, fm]) => { const v = qv(x, f); return [x.q + " " + lab, v == null ? ND : fm(v), src(x.r)]; }) : [] });
 
   const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11 };
   function monthKey(m) {
@@ -2801,10 +2895,11 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   function mrow(mk, brand) { return MR.find(x => x.mk === mk && x.brand === brand); }
   function shareOf(mk, brand) {
     const x = mrow(mk, brand); if (!x) return { v: null };
-    const f = num(get(x.r, "Market share %"));
-    if (f != null) return { v: f, src: src(x.r) };
-    const t = mrow(mk, "Industry Total");
-    if (x.units != null && t && t.units) return { v: x.units / t.units * 100, src: src(x.r), calc: "Units / Industry Total units x 100" };
+    const f = num(get(x.r, "Market share %")), t = mrow(mk, "Industry Total"), ml = MONN[mk % 12] + " " + Math.floor(mk / 12);
+    const calc = brand + " registrations / all electric two-wheeler registrations in the same month x 100";
+    const inputs = [[brand + " units, " + ml, fmt(x.units), src(x.r)], t ? ["Industry total units, " + ml, fmt(t.units), src(t.r)] : null];
+    if (f != null) return { v: f, src: src(x.r), calc, inputs };
+    if (x.units != null && t && t.units) return { v: x.units / t.units * 100, src: src(x.r), calc, inputs };
     return { v: null };
   }
 
@@ -2814,7 +2909,8 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     const rev = qv(x, "Revenue from ops (Rs Cr)");
     let ex = qv(x, "EBITDA ex other income"), calc = "EBITDA ex other income / Revenue from ops x 100";
     if (ex == null) { const e = qv(x, "EBITDA"), oi = qv(x, "Other income"); if (e != null && oi != null) { ex = e - oi; calc = "(EBITDA - Other income) / Revenue from ops x 100"; } }
-    return (ex != null && rev) ? { v: ex / rev * 100, calc } : { v: null };
+    return (ex != null && rev) ? { v: ex / rev * 100, calc, ...ciQ(x, [["EBITDA", "EBITDA", crFmt], ["other income", "Other income", crFmt], ["revenue from ops", "Revenue from ops (Rs Cr)", crFmt]]),
+      note: "Core margin takes other income (mostly interest on cash) out of EBITDA, then divides by revenue from operations." } : { v: null };
   }
   function marginRep(x) {
     const f = qv(x, "EBITDA margin %"); if (f != null) return { v: f };
@@ -2825,7 +2921,8 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   function vehRev(x) {
     const f = qv(x, "Vehicle revenue (Rs Cr)"); if (f != null) return { v: f, basis: "vehicle" };
     const k = qv(x, "Revenue per vehicle"), u0 = qv(x, "Wholesale units");
-    if (META.rpv_vehicle_basis && k != null && u0) return { v: k * u0 / 1e7, basis: "vehicle", calc: "Revenue per vehicle (company KPI, Rs) x Wholesale units / 1,00,00,000" };
+    if (META.rpv_vehicle_basis && k != null && u0) return { v: k * u0 / 1e7, basis: "vehicle", calc: "Revenue per vehicle (company figure, ₹) x Wholesale units / 1,00,00,000", inputs: [[x.q + " revenue per vehicle", "₹" + fmt(k), src(x.r)], [x.q + " wholesale units", fmt(u0), src(x.r)]],
+      assumption: "Ather's revenue per vehicle figure counts vehicle sales only." };
     const rev = qv(x, "Revenue from ops (Rs Cr)"), nv = qv(x, "Non-vehicle revenue %");
     if (rev != null && nv != null) return { v: rev * (1 - nv / 100), basis: "vehicle", calc: "Revenue from ops x (1 - Non-vehicle revenue %)" };
     if (rev != null) return { v: rev, basis: "total", calc: "Vehicle revenue not disclosed: total Revenue from ops used" };
@@ -2835,20 +2932,43 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     const f = qv(x, "Non-vehicle revenue (Rs Cr)"); if (f != null) return { v: f };
     const rev = qv(x, "Revenue from ops (Rs Cr)"), vr = qv(x, "Vehicle revenue (Rs Cr)"), nv = qv(x, "Non-vehicle revenue %");
     if (rev != null && vr != null) return { v: rev - vr, calc: "Revenue from ops - Vehicle revenue" };
-    const vk = vehRev(x); if (META.rpv_vehicle_basis && rev != null && vk.v != null && vk.basis === "vehicle") return { v: rev - vk.v, calc: "Revenue from ops - (Revenue per vehicle x Wholesale units / 1,00,00,000)" };
+    const vk = vehRev(x); if (META.rpv_vehicle_basis && rev != null && vk.v != null && vk.basis === "vehicle") return { v: rev - vk.v, calc: "Revenue from ops - vehicle revenue (Revenue per vehicle x Wholesale units / 1,00,00,000)", inputs: [[x.q + " revenue from ops", crFmt(rev), src(x.r)], [x.q + " vehicle revenue (calculated)", crFmt(vk.v), src(x.r)]], assumption: vk.assumption };
     if (rev != null && nv != null) return { v: rev * nv / 100, calc: "Revenue from ops x Non-vehicle revenue %" };
     return { v: null };
   }
   function rpv(x) {
     const k = qv(x, "Revenue per vehicle");
-    if (META.rpv_vehicle_basis && k != null && qv(x, "Vehicle revenue (Rs Cr)") == null) return { v: k, basis: "vehicle" };
+    if (META.rpv_vehicle_basis && k != null && qv(x, "Vehicle revenue (Rs Cr)") == null) return Object.assign({ v: k, basis: "vehicle" }, rpvDerived(x));
     const vr = vehRev(x), u = qv(x, "Wholesale units");
     if (vr.v == null || !u) return { v: null };
     return { v: vr.v * 1e7 / u, basis: vr.basis,
       calc: (vr.basis === "total" ? "Revenue from ops (incl. non-vehicle)" : "Vehicle revenue") + " (Rs Cr) x 1,00,00,000 / Wholesale units" };
   }
+  // Q3 and Q4 FY26 revenue per vehicle: the company gave only cumulative (H1, 9M, FY) figures, so the quarter is worked out from them.
+  function kpiCum(label) {
+    const SGa = Array.isArray(D.Sources_and_Gaps) ? D.Sources_and_Gaps : [];
+    const re = new RegExp("(?:^|[:;]\\s)" + label.replace(/ /g, "\\s") + " revenue per 2W unit ([\\d,]+) and ([\\d,]+) vehicles");
+    for (const r of SGa) { const m = String(get(r, "What it supported, or what is missing and why") || "").match(re); if (m) return { k: +m[1].replace(/,/g, ""), u: +m[2].replace(/,/g, ""), url: get(r, "Source URL") }; }
+    return null;
+  }
+  function rpvDerived(x) {
+    const m = String(get(x.r, "Notes") || "").match(/revenue per vehicle derived from (\w+) and (\w+) KPIs/i); if (!m) return {};
+    const fy = (String(x.q).match(/FY\d+/) || [""])[0], lab = t => /^FY/i.test(t) ? t : t + " " + fy;
+    const A = lab(m[1]), B = lab(m[2]), a = kpiCum(A), b = kpiCum(B), u = qv(x, "Wholesale units");
+    const calc = `(${A} revenue per vehicle x ${A} units - ${B} revenue per vehicle x ${B} units) / ${x.q} units`;
+    if (!a || !b) return { calc, note: "Worked out from the company's cumulative figures." };
+    return { calc, inputs: [[A + " revenue per vehicle", "₹" + fmt(a.k), a.url], [A + " units", fmt(a.u), a.url], [B + " revenue per vehicle", "₹" + fmt(b.k), b.url], [B + " units", fmt(b.u), b.url], [x.q + " units", fmt(u), src(x.r)]],
+      note: "Ather reported this quarter only inside cumulative figures, so the quarter is worked out from them." };
+  }
   function nvPct(x) {
-    const f = qv(x, "Non-vehicle revenue %"); if (f != null) return { v: f };
+    const f = qv(x, "Non-vehicle revenue %");
+    if (f != null) { const k = rpv(x), u = qv(x, "Wholesale units"), rev = qv(x, "Revenue from ops (Rs Cr)");
+      if (META.rpv_vehicle_basis && k.v != null && u && rev && Math.abs((1 - k.v * u / 1e7 / rev) * 100 - f) < 0.05)
+        return { v: f, calc: "1 - (Revenue per vehicle x Wholesale units / 1,00,00,000) / Revenue from ops",
+          inputs: [[x.q + " revenue per vehicle", "₹" + fmt(k.v), src(x.r)], [x.q + " wholesale units", fmt(u), src(x.r)], [x.q + " revenue from ops", crFmt(rev), src(x.r)]],
+          assumption: "Ather's revenue per vehicle figure counts vehicle sales only, so the rest of revenue from ops is non-vehicle revenue.",
+          note: "Ather's deck shows this share rounded to a whole percent." };
+      return { v: f }; }
     const n = nonVehRev(x), rev = qv(x, "Revenue from ops (Rs Cr)");
     return (n.v != null && rev) ? { v: n.v / rev * 100, calc: "Non-vehicle revenue / Revenue from ops x 100" } : { v: null };
   }
@@ -2899,8 +3019,15 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   }
 
   const GMCALC = "Gross margin ex OI = (Gross margin % x Total income - Other income) / Revenue from ops";
+  const evCi = r => r ? { inputs: [["Market cap", crFmt(num(get(r, "Market cap (Rs Cr)"))), src(r)], ["Net debt (negative means net cash)", crFmt(num(get(r, "Net cash/debt"))), src(r)],
+      ["EV = market cap + net debt", crFmt(num(get(r, "EV"))), src(r)], ["Revenue, last four quarters", crFmt(num(get(r, "TTM revenue"))), src(r)]],
+    note: "Net debt is borrowings minus cash and investments at the last reported quarter end." } : {};
+  const stakeCi = g => g ? { inputs: [...ENT.map(e => g.by[e] ? [e + " shares", fmt(num(get(g.by[e], "Shares"))), src(g.by[e])] : null), g.tot ? ["Total shares in the filing", fmt(g.tot), src(g.rows[0])] : null] } : {};
+  const dCi = (L, P) => (L && P) ? { inputs: [["Combined stake, " + L.key, fmt(L.pct, 2) + "%", src(L.rows[0])], ["Combined stake, " + P.key, fmt(P.pct, 2) + "%", src(P.rows[0])]] } : {};
+  const GMASSUME = "Ather states its adjusted gross margin on total income, which includes other income. All of that other income is treated as sitting inside gross profit, so it is taken out.";
   function gmEx(x) { const g = qv(x, "Gross margin %"), ti = qv(x, "Total income"), oi = qv(x, "Other income"), rev = qv(x, "Revenue from ops (Rs Cr)");
-    return (g != null && ti != null && oi != null && rev) ? { v: (g / 100 * ti - oi) / rev * 100 } : { v: null }; }
+    return (g != null && ti != null && oi != null && rev) ? { v: (g / 100 * ti - oi) / rev * 100, ...ciQ(x, [["adjusted gross margin (on total income)", "Gross margin %", v => fmtPct(v)], ["total income", "Total income", crFmt], ["other income", "Other income", crFmt], ["revenue from ops", "Revenue from ops (Rs Cr)", crFmt]]),
+      assumption: GMASSUME } : { v: null }; }
   /* ---------- hero ---------- */
   const shareSeries = months2.map(([mk, l]) => ({ mk, l, s: shareOf(mk, "Ather") }));
   const withShare = shareSeries.filter(x => x.s.v != null);
@@ -2908,10 +3035,10 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   const peak = withShare.reduce((a, b) => (a == null || b.s.v > a.s.v) ? b : a, null);
   (function () {
     if (peak && cur && peak.mk !== cur.mk) {
-      document.getElementById("h-old").innerHTML = link(fmtPct(peak.s.v), peak.s.src) + (peak.s.calc ? calcTag(peak.s.calc) : "");
+      document.getElementById("h-old").innerHTML = link(fmtPct(peak.s.v), peak.s.src) + (peak.s.calc ? calcTag(peak.s.calc, peak.s) : "");
       setText("h-old-cap", peak.l + " peak");
     } else document.getElementById("h-old").parentElement.style.display = "none";
-    document.getElementById("h-now").innerHTML = cur ? link(fmtPct(cur.s.v), cur.s.src) + (cur.s.calc ? calcTag(cur.s.calc) : "") : ND;
+    document.getElementById("h-now").innerHTML = cur ? link(fmtPct(cur.s.v), cur.s.src) + (cur.s.calc ? calcTag(cur.s.calc, cur.s) : "") : ND;
     setText("h-now-cap", cur ? cur.l : "");
 
     const mx = marginEx(latestQ), mr = marginRep(latestQ);
@@ -2923,13 +3050,13 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     const dPct = (L && P) ? L.pct - P.pct : null;
     const cell = (v, l, s, acc) => `<div><div class="v${acc ? " acc" : ""}">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`;
     document.getElementById("h-grid").innerHTML = [
-      cell(link(fmtPct(mx.v), qs) + calcTag(mx.calc || ""), "Core EBITDA margin",
+      cell(link(fmtPct(mx.v), qs) + calcTag(mx.calc || "", mx), "Core EBITDA margin",
         `${link(fmtPct(mr.v), qs)} reported, incl. other income`, true),
       cell(link(crFmt(oi), qs), `Other income, ${esc(latestQ ? latestQ.q : ND)}`, `Net profit: ${link(crFmt(pat), qs)}`),
-      cell(link(xF(evsOf(atherPeer)), atherPeer ? src(atherPeer) : null) + calcTag("EV / TTM revenue"), "EV / sales",
+      cell(link(xF(evsOf(atherPeer)), atherPeer ? src(atherPeer) : null) + calcTag("EV / TTM revenue", evCi(atherPeer)), "EV / sales",
         ["TVS", "Bajaj"].map(b => { const r = peer(b); return esc(b) + " " + link(xF(evsOf(r)), r ? src(r) : null); }).join(" · ")),
-      cell(link(L ? fmt(L.pct, 2) + "%" : ND, L ? src(L.rows[0]) : null) + (L ? calcTag(L.pctCalc) : ""), "Kamath entities' combined stake",
-        `${signed(dPct, 2, " pp")}${calcTag("Combined % holding latest quarter end - previous quarter end")} last quarter`)
+      cell(link(L ? fmt(L.pct, 2) + "%" : ND, L ? src(L.rows[0]) : null) + (L ? calcTag(L.pctCalc, stakeCi(L)) : ""), "Kamath entities' combined stake",
+        `${signed(dPct, 2, " pp")}${calcTag("Combined % holding latest quarter end - previous quarter end", dCi(L, P))} last quarter`)
     ].join("");
     setText("h-foot", ["Data as of " + dateLc(META.as_of), latestM ? "Registrations to " + latestM[1] : "", latestQ ? "Results to " + latestQ.q : ""].filter(Boolean).join(" · "));
   })();
@@ -2940,39 +3067,43 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   (function () {
     const flags = [];
     const sh = cur ? cur.s : { v: null }, shPrev = withShare.length > 1 ? withShare[withShare.length - 2].s : { v: null };
-    flags.push({ metric: "Market share", short: "market share", value: sh.v, disp: fmtPct(sh.v), src: sh.src, calc: sh.calc,
+    const shPrevL = withShare.length > 1 ? withShare[withShare.length - 2].l : "";
+    flags.push({ metric: "Market share", short: "market share", value: sh.v, disp: fmtPct(sh.v), src: sh.src, calc: sh.calc, ci: sh,
+      whyHtml: (sh.v == null || shPrev.v == null) ? "" : `${esc(cur.l)}; ${signed(sh.v - shPrev.v, 1, " pp")}${calcTag("This month's share - previous month's share", { inputs: [[cur.l, fmtPct(sh.v), sh.src], [shPrevL, fmtPct(shPrev.v), shPrev.src]] })} vs prior month`,
       status: band(sh.v, [["green", v => v >= T.share.green], ["amber", v => v >= T.share.amber]]),
       thr: `OK ≥${T.share.green}% · Watch ${T.share.amber}-${T.share.green}% · Flag <${T.share.amber}%`,
       why: sh.v == null ? "Input not disclosed" : `${cur.l}; ${shPrev.v == null ? "no prior month" : signed(sh.v - shPrev.v, 1, " pp") + " vs prior month"}` });
     const mx = marginEx(latestQ), mr = marginRep(latestQ);
-    flags.push({ metric: "Core EBITDA margin (ex other income)", short: "core EBITDA margin", value: mx.v, disp: fmtPct(mx.v), src: latestQ ? src(latestQ.r) : null, calc: mx.calc,
+    flags.push({ metric: "Core EBITDA margin (ex other income)", short: "core EBITDA margin", value: mx.v, disp: fmtPct(mx.v), src: latestQ ? src(latestQ.r) : null, calc: mx.calc, ci: mx,
       status: band(mx.v, [["green", v => v >= T.ebitda.green], ["amber", v => v >= T.ebitda.amber]]),
       thr: `OK ≥${T.ebitda.green}% · Watch 0-${T.ebitda.green}% · Flag <0%`,
       why: mx.v == null ? "Input not disclosed" : `${latestQ.q}; company-reported ${fmtPct(mr.v)} on total income, which includes other income` });
     const ga1 = gmEx(latestQ), ga0 = gmEx(pq), gc1 = qv(latestQ, "Gross margin %");
     const gd = (ga1.v != null && ga0.v != null) ? (ga1.v - ga0.v) * 100 : null;
-    flags.push({ metric: "Gross margin ex other income, vs last quarter", short: "gross margin", value: gd, disp: gd == null ? ND : signed(gd, 0, " bps"), src: latestQ ? src(latestQ.r) : null, calc: "(Gross margin ex OI latest - previous) x 100; " + GMCALC,
+    flags.push({ metric: "Gross margin ex other income, vs last quarter", short: "gross margin", value: gd, disp: gd == null ? ND : signed(gd, 0, " bps"), src: latestQ ? src(latestQ.r) : null, calc: "(Gross margin ex OI this quarter - last quarter) x 100, in basis points. Each quarter: " + GMCALC.replace("Gross margin ex OI = ", ""),
+      ci: { inputs: [[pq ? pq.q + " gross margin ex OI" : "", fmtPct(ga0.v), pq ? src(pq.r) : null], [latestQ ? latestQ.q + " gross margin ex OI" : "", fmtPct(ga1.v), latestQ ? src(latestQ.r) : null]], assumption: GMASSUME },
       status: band(gd, [["green", v => v >= 0], ["amber", v => v >= T.gm.amber]]),
       thr: "OK flat or up · Watch down 0-200 bps · Flag down >200 bps",
       why: gd == null ? "Input not disclosed" : `${fmtPct(ga0.v)} in ${pq.q} to ${fmtPct(ga1.v)} in ${latestQ.q}`,
       sub: gc1 == null ? "" : `Company adjusted gross margin ${fmtPct(gc1)} (on total income, incl. other income)` });
     const r1 = rpv(latestQ), r0 = rpv(pq);
     const rd = (r1.v != null && r0.v) ? (r1.v / r0.v - 1) * 100 : null;
-    flags.push({ metric: "Revenue per vehicle vs last quarter", short: "revenue per vehicle", value: rd, disp: rd == null ? ND : signed(rd, 1, "%"), src: latestQ ? src(latestQ.r) : null, calc: "Revenue per vehicle latest / previous - 1",
+    flags.push({ metric: "Revenue per vehicle vs last quarter", short: "revenue per vehicle", value: rd, disp: rd == null ? ND : signed(rd, 1, "%"), src: latestQ ? src(latestQ.r) : null, calc: "Revenue per vehicle this quarter / last quarter - 1", ci: { inputs: [[pq ? pq.q : "", "₹" + fmt(r0.v), pq ? src(pq.r) : null], [latestQ ? latestQ.q : "", "₹" + fmt(r1.v), latestQ ? src(latestQ.r) : null]] },
       status: band(rd, [["green", v => v > T.rpv.up], ["amber", v => v >= T.rpv.red]]),
       thr: `OK up >${T.rpv.up}% · Watch flat (${T.rpv.red}% to +${T.rpv.up}%) · Flag down >3%`,
       why: rd == null ? "Input not disclosed" : `₹${fmt(r0.v)} to ₹${fmt(r1.v)} per vehicle${(r0.basis === "total" || r1.basis === "total") ? " (incl. non-vehicle)" : ""}` });
     const nvO = nvPct(latestQ), nv = nvO.v, nv0 = nvPct(pq).v;
-    flags.push({ metric: "Non-vehicle revenue share", short: "non-vehicle revenue share", value: nv, disp: fmtPct(nv), src: latestQ ? src(latestQ.r) : null, calc: nvO.calc,
+    flags.push({ metric: "Non-vehicle revenue share", short: "non-vehicle revenue share", value: nv, disp: fmtPct(nv), src: latestQ ? src(latestQ.r) : null, calc: nvO.calc, ci: nvO,
+      whyHtml: (nv == null || nv0 == null) ? "" : `${esc(latestQ.q)}; ${signed(nv - nv0, 1, " pp")}${calcTag("This quarter's non-vehicle share - last quarter's", { inputs: [[latestQ.q, fmtPct(nv), src(latestQ.r)], [pq.q, fmtPct(nv0), src(pq.r)]] })} vs last quarter`,
       status: band(nv, [["green", v => v >= T.nonveh.green], ["amber", v => v >= T.nonveh.amber]]),
       thr: `OK ≥${T.nonveh.green}% · Watch ${T.nonveh.amber}-${T.nonveh.green}% · Flag <${T.nonveh.amber}%`,
       why: nv == null ? "Input not disclosed" : `${latestQ.q}; ${nv0 == null ? "no prior quarter" : signed(nv - nv0, 1, " pp") + " vs last quarter"}` });
     document.getElementById("flags").innerHTML = flags.map(f => `
       <div class="flag ${STW[f.status][1]}" data-status="${f.status}">
         <div class="st">${STW[f.status][0]}</div>
-        <div class="fv">${link(f.disp, f.src)}${f.calc ? calcTag(f.calc) : ""}</div>
+        <div class="fv">${link(f.disp, f.src)}${f.calc ? calcTag(f.calc, f.ci) : ""}</div>
         <div class="fl">${esc(f.metric)}</div>
-        <div class="fw">${esc(f.why)}</div>${f.sub ? `<div class="ft">${esc(f.sub)}</div>` : ""}
+        <div class="fw">${f.whyHtml || esc(f.why)}</div>${f.sub ? `<div class="ft">${esc(f.sub)}</div>` : ""}
         <div class="ft">${f.thr}</div>
       </div>`).join("");
     const bad = flags.filter(f => f.status === "amber" || f.status === "red");
@@ -2991,7 +3122,7 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     setText("punch", "What the data indicates: " + (segs.length ? cap1(segs.join(", and ")) + "." : "All five checks are OK."));
     const pc = document.getElementById("punch-ctx");
     if (pc) {
-      const parts = bad.map(f => { const l = LIM[f.short]; return `${f.short[0].toUpperCase() + f.short.slice(1)} is ${link(f.disp, f.src)}${f.calc ? calcTag(f.calc) : ""}` +
+      const parts = bad.map(f => { const l = LIM[f.short]; return `${f.short[0].toUpperCase() + f.short.slice(1)} is ${link(f.disp, f.src)}${f.calc ? calcTag(f.calc, f.ci) : ""}` +
         (l ? `. It moves to OK at ${l[0]}% or above and to Flag below ${l[1]}%` : `. Thresholds: ${f.thr}`) + "."; });
       pc.innerHTML = parts.join(" ") + " This page reports what the data shows. It gives no buy, hold or sell view.";
     }
@@ -3013,12 +3144,18 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
   setText("src-share", regSrc + " Share = Ather / industry total; each month links to its source in View data.");
   document.getElementById("t-share").innerHTML = table(["Month", "Ather share", "MoM", "Rank"],
     months2.map(([mk, lbl]) => { const s = shareOf(mk, "Ather"), x = mrow(mk, "Ather");
-      return [esc(lbl), link(fmtPct(s.v), s.src) + (s.calc ? calcTag(s.calc) : ""), x ? fmtPct(num(get(x.r, "MoM %"))) : ND, x ? esc(get(x.r, "Rank") ?? ND) : ND]; }));
+      const p = mrow(mk - 1, "Ather"), pl = MONN[(mk - 1) % 12] + " " + Math.floor((mk - 1) / 12);
+      const momCi = x ? { inputs: [["Ather units, " + lbl, fmt(x.units), src(x.r)], p ? ["Ather units, " + pl, fmt(p.units), src(p.r)] : null],
+        note: "Both months use first-report counts. Publishers often compare with revised counts, so their month-on-month change can differ." } : {};
+      return [esc(lbl), link(fmtPct(s.v), s.src) + (s.calc ? calcTag(s.calc, s) : ""), x ? fmtPct(num(get(x.r, "MoM %"))) + calcTag("Ather units this month / Ather units the month before - 1", momCi) : ND, x ? esc(get(x.r, "Rank") ?? ND) : ND]; }));
 
   const base = months2.find(([mk]) => { const a = mrow(mk, "Ather"), t = mrow(mk, "Industry Total"); return a && t && a.units && t.units; });
   const idxOf = (mk, b) => { const x = mrow(mk, b), b0 = base && mrow(base[0], b); return (x && x.units != null && b0 && b0.units) ? x.units / b0.units * 100 : null; };
   const IDXCALC = "Units / " + (base ? base[1] : "first month") + " units x 100";
-  if (base) document.getElementById("cap-idx").innerHTML = `Monthly registrations, ${esc(base[1])} = 100${calcTag(IDXCALC)}`;
+  const bName = b => b === "Industry Total" ? "Industry total" : b;
+  const idxCi = (mk, b) => { const x = mrow(mk, b), b0 = base && mrow(base[0], b), l = MONN[mk % 12] + " " + Math.floor(mk / 12);
+    return { inputs: [x ? [bName(b) + " units, " + l, fmt(x.units), src(x.r)] : null, (b0 && base[0] !== mk) ? [bName(b) + " units, " + base[1], fmt(b0.units), src(b0.r)] : null] }; };
+  if (base) document.getElementById("cap-idx").innerHTML = `Monthly registrations, ${esc(base[1])} = 100${calcTag(IDXCALC, { note: "Each month's units are divided by the same brand's " + base[1] + " units, so both lines start at 100." })}`;
   setText("src-idx", regSrc + " Industry = all electric two-wheeler brands in the same reports.");
   (function () {
     const L = latestM; if (!base || !L) return;
@@ -3026,15 +3163,15 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     if (iaL == null || itL == null) return;
     const GCALC = "Units " + L[1] + " / units " + base[1];
     let lastTie = -1; months2.forEach(([mk], k) => { const a = idxOf(mk, "Ather"), t = idxOf(mk, "Industry Total"); if (k > 0 && a != null && t != null && a >= t) lastTie = k; });
-    let h = `Indexed to ${esc(base[1])}, Ather reached ${fmt(iaL, 0)}${calcTag(IDXCALC)} in ${esc(L[1])} and the whole market ${fmt(itL, 0)}${calcTag(IDXCALC)}.`;
+    let h = `Indexed to ${esc(base[1])}, Ather reached ${fmt(iaL, 0)}${calcTag(IDXCALC, idxCi(L[0], "Ather"))} in ${esc(L[1])} and the whole market ${fmt(itL, 0)}${calcTag(IDXCALC, idxCi(L[0], "Industry Total"))}.`;
     if (lastTie > 0 && lastTie < months2.length - 1) h += ` Ather kept pace until ${esc(months2[lastTie][1])}. Since ${esc(months2[lastTie + 1][1])} the market's index has been higher every month.`;
     document.getElementById("ctx-idx").innerHTML = h;
-    if (peak && cur) document.getElementById("h-ctx").innerHTML = `Ather's monthly registrations grew ${fmt(iaL / 100, 1)}x${calcTag(GCALC)} from ${esc(base[1])} to ${esc(L[1])}. The whole market grew ${fmt(itL / 100, 1)}x${calcTag(GCALC)}. So Ather's share fell from a peak of ${link(fmtPct(peak.s.v), peak.s.src)} in ${esc(peak.l)} to ${link(fmtPct(cur.s.v), cur.s.src)} in ${esc(cur.l)}.`;
+    if (peak && cur) document.getElementById("h-ctx").innerHTML = `Ather's monthly registrations grew ${fmt(iaL / 100, 1)}x${calcTag(GCALC, idxCi(L[0], "Ather"))} from ${esc(base[1])} to ${esc(L[1])}. The whole market grew ${fmt(itL / 100, 1)}x${calcTag(GCALC, idxCi(L[0], "Industry Total"))}. So Ather's share fell from a peak of ${link(fmtPct(peak.s.v), peak.s.src)} in ${esc(peak.l)} to ${link(fmtPct(cur.s.v), cur.s.src)} in ${esc(cur.l)}.`;
   })();
   document.getElementById("t-idx").innerHTML = table(["Month", "Ather units", "Ather index", "Industry units", "Industry index"],
     months2.map(([mk, lbl]) => { const a = mrow(mk, "Ather"), t = mrow(mk, "Industry Total");
-      return [esc(lbl), a ? link(fmt(a.units), src(a.r), notesOf(a.r)) : ND, fmt(idxOf(mk, "Ather"), 1) + calcTag(IDXCALC),
-        t ? link(fmt(t.units), src(t.r), notesOf(t.r)) : ND, fmt(idxOf(mk, "Industry Total"), 1) + calcTag(IDXCALC)]; }));
+      return [esc(lbl), a ? link(fmt(a.units), src(a.r), notesOf(a.r)) : ND, fmt(idxOf(mk, "Ather"), 1) + calcTag(IDXCALC, idxCi(mk, "Ather")),
+        t ? link(fmt(t.units), src(t.r), notesOf(t.r)) : ND, fmt(idxOf(mk, "Industry Total"), 1) + calcTag(IDXCALC, idxCi(mk, "Industry Total"))]; }));
 
   setText("src-margin", "Source: company results filings and investor decks. " + (META.quarterly_note || "") + " Ex other income uses revenue from ops; company EBITDA margin uses total income.");
   (function () {
@@ -3042,14 +3179,14 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     const e = qv(x, "EBITDA"), oi = qv(x, "Other income"), mx = marginEx(x), exAbs = qv(x, "EBITDA ex other income") ?? (e != null && oi != null ? e - oi : null);
     if (e == null || oi == null || mx.v == null) return;
     const s0 = src(x.r);
-    let h = `In ${esc(x.q)} Ather reported EBITDA of ${link(crFmt(e), s0)}, and ${link(crFmt(oi), s0)} of that was other income. Without it, EBITDA was ${link(crFmt(exAbs), s0)}, or ${fmtPct(mx.v)}${calcTag(mx.calc || "")} of revenue from ops.`;
+    let h = `In ${esc(x.q)} Ather reported EBITDA of ${link(crFmt(e), s0)}, and ${link(crFmt(oi), s0)} of that was other income. Without it, EBITDA was ${link(crFmt(exAbs), s0)}, or ${fmtPct(mx.v)}${calcTag(mx.calc || "", mx)} of revenue from ops.`;
     const ms = QF.map(q => marginEx(q).v); let k = ms.length - 1; while (k > 0 && ms[k] != null && ms[k - 1] != null && ms[k] > ms[k - 1]) k--;
     const ups = ms.length - 1 - k;
     if (ups >= 2) h += ` That core margin has improved in each of the last ${ups} quarters, from ${fmtPct(ms[k])} in ${esc(QF[k].q)}.`;
     document.getElementById("ctx-margin").innerHTML = h;
   })();
   document.getElementById("t-margin").innerHTML = table(["Quarter", "EBITDA margin (company, on total income)", "EBITDA margin ex OI (on revenue)", "Gross margin (company AGM)", "Gross margin ex OI"],
-    QF.map(x => { const a = marginRep(x), b = marginEx(x); return [esc(x.q), link(fmtPct(a.v), src(x.r)) + (a.calc ? calcTag(a.calc) : ""), link(fmtPct(b.v), src(x.r)) + calcTag(b.calc || ""), link(fmtPct(qv(x, "Gross margin %")), src(x.r)), link(fmtPct(gmEx(x).v), src(x.r)) + calcTag(GMCALC)]; }));
+    QF.map(x => { const a = marginRep(x), b = marginEx(x); return [esc(x.q), link(fmtPct(a.v), src(x.r)) + (a.calc ? calcTag(a.calc) : ""), link(fmtPct(b.v), src(x.r)) + calcTag(b.calc || "", b), link(fmtPct(qv(x, "Gross margin %")), src(x.r)), link(fmtPct(gmEx(x).v), src(x.r)) + calcTag(GMCALC, gmEx(x))]; }));
 
   /* ---------- valuation ---------- */
   (function () {
@@ -3083,7 +3220,7 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     const A = calc[hl], by = b => calc.find(c => brandOf(get(c.r, "Company")) === b), tv = by("TVS"), bj = by("Bajaj");
     const mg = c => num(get(c.r, "TTM EBITDA margin %"));
     if (A && tv && bj && A.evs != null && tv.evs && bj.evs) {
-      document.getElementById("ctx-val").innerHTML = `Ather trades at ${fmt(A.evs, 1)}x EV/sales, about ${fmt(A.evs / tv.evs, 1)}x TVS's multiple (${fmt(tv.evs, 1)}x) and ${fmt(A.evs / bj.evs, 1)}x Bajaj's (${fmt(bj.evs, 1)}x)${calcTag("Ather EV/Sales / peer EV/Sales")}. ` +
+      document.getElementById("ctx-val").innerHTML = `Ather trades at ${fmt(A.evs, 1)}x EV/sales, about ${fmt(A.evs / tv.evs, 1)}x${calcTag("Ather EV/sales / TVS EV/sales", { inputs: [["Ather EV/sales", fmt(A.evs, 1) + "x", A.s], ["TVS EV/sales", fmt(tv.evs, 1) + "x", tv.s]] })} TVS's multiple (${fmt(tv.evs, 1)}x) and ${fmt(A.evs / bj.evs, 1)}x${calcTag("Ather EV/sales / Bajaj EV/sales", { inputs: [["Ather EV/sales", fmt(A.evs, 1) + "x", A.s], ["Bajaj EV/sales", fmt(bj.evs, 1) + "x", bj.s]] })} Bajaj's (${fmt(bj.evs, 1)}x). ` +
         (mg(A) != null && mg(tv) != null && mg(bj) != null ? `Its TTM EBITDA margin is ${fmtPct(mg(A))}, against ${fmtPct(mg(tv))} for TVS and ${fmtPct(mg(bj))} for Bajaj.` : "");
     }
     window.__PDTXT__ = pdTxt;
@@ -3095,14 +3232,14 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     months2.map(([mk, lbl]) => [esc(lbl), ...[...PEER_BRANDS, "Industry Total"].map(b => { const x = mrow(mk, b); return x ? link(fmt(x.units), src(x.r), notesOf(x.r)) : ND; })]));
   document.getElementById("t-rev").innerHTML = table(["Quarter", "Basis", "Revenue from ops", "Vehicle", "Non-vehicle", "Other income", "EBITDA", "PAT"],
     QF.map(x => { const v = vehRev(x), n = nonVehRev(x); return [link(esc(x.q), src(x.r), notesOf(x.r)), esc(stmtBasis(x)), link(fmt(qv(x, "Revenue from ops (Rs Cr)")), src(x.r)),
-      v.basis === "vehicle" ? link(fmt(v.v), src(x.r)) + (v.calc ? calcTag(v.calc) : "") : ND, link(fmt(n.v), src(x.r)) + (n.calc ? calcTag(n.calc) : ""),
+      v.basis === "vehicle" ? link(fmt(v.v), src(x.r)) + (v.calc ? calcTag(v.calc, v) : "") : ND, link(fmt(n.v), src(x.r)) + (n.calc ? calcTag(n.calc, n) : ""),
       ...["Other income", "EBITDA", "PAT"].map(f => link(fmt(qv(x, f), srcDp(qv(x, f))), src(x.r)))]; }));
   document.getElementById("t-rpv").innerHTML = table(["Quarter", "Vehicle revenue (₹ cr)", "Wholesale units", "Revenue per vehicle (₹)"],
-    QF.map(x => { const a = rpv(x), v = vehRev(x); return [esc(x.q), link(fmt(v.v), src(x.r)) + basisTag(v.basis) + (v.calc ? calcTag(v.calc) : ""),
-      link(fmt(qv(x, "Wholesale units")), src(x.r)), link(fmt(a.v), src(x.r)) + (a.calc ? calcTag(a.calc) : "")]; }));
+    QF.map(x => { const a = rpv(x), v = vehRev(x); return [esc(x.q), link(fmt(v.v), src(x.r)) + basisTag(v.basis) + (v.calc ? calcTag(v.calc, v) : ""),
+      link(fmt(qv(x, "Wholesale units")), src(x.r)), link(fmt(a.v), src(x.r)) + (a.calc ? calcTag(a.calc, a) : "")]; }));
   setText("cap-rpv", QF.some(x => rpv(x).basis === "total") ? "Revenue per vehicle (incl. non-vehicle where vehicle revenue is not disclosed)" : "Revenue per vehicle: vehicle revenue / wholesale units");
   document.getElementById("t-nv").innerHTML = table(["Quarter", "Non-vehicle revenue (₹ cr)", "Non-vehicle %", "Cash and investments (₹ cr)"],
-    QF.map(x => { const n = nonVehRev(x); return [esc(x.q), link(fmt(n.v), src(x.r)) + (n.calc ? calcTag(n.calc) : ""), link(fmtPct(qv(x, "Non-vehicle revenue %")), src(x.r)), link(fmt(qv(x, "Cash and investments")), src(x.r))]; }));
+    QF.map(x => { const n = nonVehRev(x); return [esc(x.q), link(fmt(n.v), src(x.r)) + (n.calc ? calcTag(n.calc, n) : ""), (() => { const nvx = nvPct(x); return link(fmtPct(nvx.v), src(x.r)) + (nvx.calc ? calcTag(nvx.calc, nvx) : ""); })(), link(fmt(qv(x, "Cash and investments")), src(x.r))]; }));
 
   // holding history: latest snapshot per entity, value, change, then every filing
   (function () {
@@ -3114,19 +3251,19 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
     const ent = fn => ENT.map(e => { const r = L && L.by[e]; return row(esc(e), r ? fn(e, r) : ND); }).join("");
     let h = `<h4>Stake at ${esc(L ? L.key : ND)}, latest quarter filed</h4><div class="ents">` +
       ent((e, r) => link(fmtPct(num(get(r, "% holding")), 2), src(r), holderOf(r) + " as filed") + " · " + fmt(num(get(r, "Shares"))) + " sh") +
-      row("Combined", (L ? link(fmt(L.pct, 2) + "%", src(L.rows[0])) + calcTag(L.pctCalc) + " · " + fmt(L.shares) + " sh" + calcTag("Sum of both entities' shares") : ND), "tot") + `</div>`;
+      row("Combined", (L ? link(fmt(L.pct, 2) + "%", src(L.rows[0])) + calcTag(L.pctCalc, stakeCi(L)) + " · " + fmt(L.shares) + " sh" + calcTag("Sum of both entities' shares", stakeCi(L)) : ND), "tot") + `</div>`;
     h += `<p style="margin-top:10px">${link("Separate filers", META.stake_owner_source, META.stake_owner_note || "")}; combined is their sum. ${esc(META.stake_owner_note || "")}</p>`;
     h += `<p class="muted" style="margin-top:10px">Each entity is just above 1%. Holders below 1% are not named in shareholding filings, so the Dec 2026 filing may not show them.</p>`;
     h += `<h4>Position value</h4><div class="ents">` + ent((e, r) => "₹" + fmt(num(get(r, "Shares")) * price / 1e7, 0) + " cr") +
-      row("Combined", (value == null ? ND : "₹" + fmt(value, 0) + " cr") + calcTag("Shares held x Ather share price / 1,00,00,000"), "tot") + `</div>`;
+      row("Combined", (value == null ? ND : "₹" + fmt(value, 0) + " cr") + calcTag("Shares held x Ather share price / 1,00,00,000", { inputs: [["Combined shares, " + (L ? L.key : ""), fmt(L ? L.shares : null), L ? src(L.rows[0]) : null], ["Ather share price, " + pdate, "₹" + fmt(price, 2), atherPeer ? src(atherPeer) : null]] }), "tot") + `</div>`;
     h += `<p style="margin-top:10px">${fmt(L ? L.shares : null)} shares (${esc(L ? L.key : "")}) x ${link("₹" + fmt(price, 2), atherPeer ? src(atherPeer) : null)} (${esc(pdate)})</p>`;
     h += `<h4>Change vs last quarter</h4><div class="ents">` + ent((e, r) => { const p = P && P.by[e]; return p ? signed(num(get(r, "Shares")) - num(get(p, "Shares")), 0) + " sh" : ND; }) +
-      row("Combined", signed(dPct, 2, " pp") + calcTag("Combined % holding latest quarter end - previous quarter end") + " · " + (dSh == null ? ND : signed(dSh, 0) + " sh"), "tot") + `</div>`;
+      row("Combined", signed(dPct, 2, " pp") + calcTag("Combined % holding latest quarter end - previous quarter end", dCi(L, P)) + " · " + (dSh == null ? ND : signed(dSh, 0) + " sh"), "tot") + `</div>`;
     h += `<p style="margin-top:10px">${dSh == null ? "No prior quarter" : "Compared with " + esc(P.key)}. ${esc(META.stake_pending_note || "")}</p>`;
     h += `<h4>Every filing since listing</h4><div class="tscroll">` + table(["Filing", "NKSquared shares", "NKSquared %", "Kamath Associates shares", "Kamath Associates %", "Combined shares", "Combined %"],
       nkAll.map(g => [link(esc(g.qe ? g.key : g.key + " (interim, not a quarter end)"), src(g.rows[0]), notesOf(g.rows[0])),
         ...ENT.flatMap(e => { const r = g.by[e]; return r ? [link(fmt(num(get(r, "Shares"))), src(r)), link(fmtPct(num(get(r, "% holding")), 2), src(r))] : [ND, ND]; }),
-        fmt(g.shares) + calcTag("Sum of both entities' shares"), fmtPct(g.pct, 2) + calcTag(g.pctCalc)]), nkAll.length - 1) + `</div>`;
+        fmt(g.shares) + calcTag("Sum of both entities' shares", stakeCi(g)), fmtPct(g.pct, 2) + calcTag(g.pctCalc, stakeCi(g))]), nkAll.length - 1) + `</div>`;
     document.getElementById("holding").innerHTML = h;
   })();
 
@@ -3175,6 +3312,8 @@ function renderAtherWatch(ATHER_WATCH_INPUT) {
       `<li><a href="#s-more" onclick="var d=document.getElementById('sum-src').parentElement; d.open=true;">All ${window.__NSRC__ || ""} sources</a></li>`;
     setText("f-base", "Data as of " + asof);
   })();
+
+  if (window.__enhanceCalc__) window.__enhanceCalc__();
 
   /* ---------- charts ---------- */
   if (typeof Chart === "undefined") {
