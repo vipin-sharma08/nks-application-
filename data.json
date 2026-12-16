@@ -1,0 +1,2403 @@
+{
+ "meta": {
+  "sample_data": false,
+  "as_of": "2026-12-16",
+  "company": "Ather Energy",
+  "ticker": "NSE: ATHERENERG",
+  "percent_as_fraction": true,
+  "net_debt_positive": true,
+  "rpv_vehicle_basis": true,
+  "peer_note": "TVS, Bajaj and Hero are still mostly ICE (petrol) businesses. EVs were about 10.6% of TVS 2W dispatches (58,950 of 5,55,110) and about 4.4% of Hero dispatches (Vida 24,708 of 5,57,335) in Nov 2026, so their multiples mostly price ICE economics (calculated from company sales releases, see Sources_and_Gaps).",
+  "stake_owner_note": "NKSquared and Kamath Associates are separate filers; the RHP describes each as owned 50:50 by Nithin Kamath and Nikhil Kamath.",
+  "stake_owner_source": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745402636567.pdf",
+  "stake_pending_note": "Dec 2026 quarter shareholding not filed yet (due about 21 Jan 2027).",
+  "quarterly_note": "Q1 to Q4 FY26 are standalone (Ather had no subsidiaries until FY27); Q1 and Q2 FY27 are consolidated.",
+  "registrations_note": "VAHAN first-report retail registrations of high-speed E2Ws, as published by Autocar Professional, EVFY and NewsBytes. Telangana is not in VAHAN.",
+  "notes": {
+   "registrations": [
+    "How to read: Units are first-report VAHAN retail registrations of high-speed electric two-wheelers, as published by Autocar Professional, EVFY or NewsBytes (the VAHAN dashboard itself could not be read from this environment). Telangana is not in VAHAN.",
+    "calculated columns: Market share % = Units / Industry Total of the same month. MoM % = Units / same brand previous month - 1. YoY % = Units / same brand same month a year earlier (Ref_Prior_Year tab, also first-report figures) - 1. Rank = RANK of Units among the six named brands in that month (Others and Industry Total not ranked).",
+    "YoY here will not match publisher-reported YoY (kept in Notes), because publishers compare with later, revised VAHAN counts. See Sources_and_Gaps."
+   ],
+   "quarterly": [
+    "Wholesale units: company investor decks (Q2 FY27 deck for FY26 quarters and Q2 FY27; Q1 FY27 deck for Q1 FY27). Money in Rs Crore except Revenue per vehicle (Rs). Blue = typed from source, black = formula on this tab, green = formula using Ref_Inputs."
+   ],
+   "stake": [
+    "Both Kamath entities are named in every filing. RHP: NKSquared and Kamath Associates are each owned 50/50 by Nithin and Nikhil Kamath. Their combined holding at 30 Sep 2026 is in the next row.",
+    "Dec 2026 quarter shareholding not filed yet as of 16 Dec 2026 (due around 21 Jan 2027). Pre-IPO % is on a fully diluted pre-offer basis and not comparable with later rows."
+   ]
+  },
+  "source_file": "ather-watch/ather_watch_dataset.xlsx (Track 1), CSV exports"
+ },
+ "Monthly_Registrations": [
+  {
+   "Month": "2025-12",
+   "Brand": "Ather",
+   "Units": 17052,
+   "Market share %": 0.182143,
+   "MoM %": -0.160951,
+   "YoY %": 0.636311,
+   "Rank": 3,
+   "Source URL": "https://www.evfy.in/blogs/december-electric-2w-sales-2025--bajaj-slips-ola-back-in-action",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN; EVFY December 2025 article (brand figures)"
+  },
+  {
+   "Month": "2025-12",
+   "Brand": "TVS",
+   "Units": 25039,
+   "Market share %": 0.267456,
+   "MoM %": -0.173876,
+   "YoY %": 0.454741,
+   "Rank": 1,
+   "Source URL": "https://www.evfy.in/blogs/december-electric-2w-sales-2025--bajaj-slips-ola-back-in-action",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN; EVFY December 2025 article (brand figures)"
+  },
+  {
+   "Month": "2025-12",
+   "Brand": "Bajaj",
+   "Units": 18790,
+   "Market share %": 0.200707,
+   "MoM %": -0.263888,
+   "YoY %": 0.028124,
+   "Rank": 2,
+   "Source URL": "https://www.evfy.in/blogs/december-electric-2w-sales-2025--bajaj-slips-ola-back-in-action",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN; EVFY December 2025 article (brand figures)"
+  },
+  {
+   "Month": "2025-12",
+   "Brand": "Hero Vida",
+   "Units": 10701,
+   "Market share %": 0.114304,
+   "MoM %": -0.122797,
+   "YoY %": 9.470646,
+   "Rank": 4,
+   "Source URL": "https://www.evfy.in/blogs/december-electric-2w-sales-2025--bajaj-slips-ola-back-in-action",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN; EVFY December 2025 article (brand figures)"
+  },
+  {
+   "Month": "2025-12",
+   "Brand": "Ola Electric",
+   "Units": 9020,
+   "Market share %": 0.096348,
+   "MoM %": 0.07381,
+   "YoY %": -0.344905,
+   "Rank": 5,
+   "Source URL": "https://www.evfy.in/blogs/december-electric-2w-sales-2025--bajaj-slips-ola-back-in-action",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN; EVFY December 2025 article (brand figures)"
+  },
+  {
+   "Month": "2025-12",
+   "Brand": "Greaves/Ampere",
+   "Units": 4753,
+   "Market share %": 0.05077,
+   "MoM %": -0.175256,
+   "YoY %": 0.700537,
+   "Rank": 6,
+   "Source URL": "https://www.evfy.in/blogs/december-electric-2w-sales-2025--bajaj-slips-ola-back-in-action",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN; EVFY December 2025 article (brand figures)"
+  },
+  {
+   "Month": "2025-12",
+   "Brand": "Others",
+   "Units": 8264,
+   "Market share %": 0.088273,
+   "MoM %": -0.423267,
+   "YoY %": -0.158538,
+   "Rank": null,
+   "Source URL": "https://www.newsbytesapp.com/news/auto/tvs-leads-electric-2-wheeler-market-with-27-5-growth-in-december/story",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2025-12",
+   "Brand": "Industry Total",
+   "Units": 93619,
+   "Market share %": 1,
+   "MoM %": -0.198804,
+   "YoY %": 0.276925,
+   "Rank": null,
+   "Source URL": "https://www.newsbytesapp.com/news/auto/tvs-leads-electric-2-wheeler-market-with-27-5-growth-in-december/story",
+   "Notes": "Reported by NewsBytes citing VAHAN. VAHAN; EVFY December 2025 article (brand figures); EVFY article gives no total; total from NewsBytes (2026-01-02, VAHAN), whose Bajaj 18,790 / Ather 17,052 / Ola 9,020 match EVFY, so same data pull"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "Ather",
+   "Units": 21923,
+   "Market share %": 0.178997,
+   "MoM %": 0.285656,
+   "YoY %": 0.700116,
+   "Rank": 3,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-02-02"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "TVS",
+   "Units": 34440,
+   "Market share %": 0.281196,
+   "MoM %": 0.375454,
+   "YoY %": 0.447789,
+   "Rank": 1,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-02-02"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "Bajaj",
+   "Units": 25520,
+   "Market share %": 0.208366,
+   "MoM %": 0.358169,
+   "YoY %": 0.19846,
+   "Rank": 2,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-02-02"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "Hero Vida",
+   "Units": 13274,
+   "Market share %": 0.10838,
+   "MoM %": 0.240445,
+   "YoY %": 7.219195,
+   "Rank": 4,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-02-02"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "Ola Electric",
+   "Units": 7512,
+   "Market share %": 0.061334,
+   "MoM %": -0.167184,
+   "YoY %": -0.691245,
+   "Rank": 5,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-02-02"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "Greaves/Ampere",
+   "Units": 5335,
+   "Market share %": 0.043559,
+   "MoM %": 0.122449,
+   "YoY %": 0.47743,
+   "Rank": 6,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-02-02"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "Others",
+   "Units": 14473,
+   "Market share %": 0.118169,
+   "MoM %": 0.751331,
+   "YoY %": 0.426755,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-01",
+   "Brand": "Industry Total",
+   "Units": 122477,
+   "Market share %": 1,
+   "MoM %": 0.308249,
+   "YoY %": 0.253898,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-02-02; article reports +24% YoY"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "Ather",
+   "Units": 20581,
+   "Market share %": 0.184285,
+   "MoM %": -0.061214,
+   "YoY %": 0.745928,
+   "Rank": 3,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-03-02"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "TVS",
+   "Units": 31600,
+   "Market share %": 0.282951,
+   "MoM %": -0.082462,
+   "YoY %": 0.685693,
+   "Rank": 1,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-03-02"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "Bajaj",
+   "Units": 25323,
+   "Market share %": 0.226746,
+   "MoM %": -0.007719,
+   "YoY %": 0.186923,
+   "Rank": 2,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-03-02"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "Hero Vida",
+   "Units": 12512,
+   "Market share %": 0.112034,
+   "MoM %": -0.057405,
+   "YoY %": 3.673889,
+   "Rank": 4,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-03-02"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "Ola Electric",
+   "Units": 3968,
+   "Market share %": 0.03553,
+   "MoM %": -0.471778,
+   "YoY %": -0.541113,
+   "Rank": 6,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-03-02"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "Greaves/Ampere",
+   "Units": 4725,
+   "Market share %": 0.042308,
+   "MoM %": -0.114339,
+   "YoY %": 0.277027,
+   "Rank": 5,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-03-02"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "Others",
+   "Units": 12971,
+   "Market share %": 0.116144,
+   "MoM %": -0.103779,
+   "YoY %": 0.425071,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-02",
+   "Brand": "Industry Total",
+   "Units": 111680,
+   "Market share %": 1,
+   "MoM %": -0.088155,
+   "YoY %": 0.46957,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-03-02"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "Ather",
+   "Units": 35688,
+   "Market share %": 0.186906,
+   "MoM %": 0.734027,
+   "YoY %": 1.310501,
+   "Rank": 3,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-04-01; article reports +128% YoY"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "TVS",
+   "Units": 49304,
+   "Market share %": 0.258216,
+   "MoM %": 0.560253,
+   "YoY %": 0.619019,
+   "Rank": 1,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-04-01"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "Bajaj",
+   "Units": 46246,
+   "Market share %": 0.2422,
+   "MoM %": 0.826245,
+   "YoY %": 0.326507,
+   "Rank": 2,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-04-01"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "Hero Vida",
+   "Units": 21434,
+   "Market share %": 0.112255,
+   "MoM %": 0.713075,
+   "YoY %": 1.686975,
+   "Rank": 4,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-04-01"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "Ola Electric",
+   "Units": 10117,
+   "Market share %": 0.052985,
+   "MoM %": 1.549647,
+   "YoY %": -0.568203,
+   "Rank": 5,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-04-01"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "Greaves/Ampere",
+   "Units": 7965,
+   "Market share %": 0.041714,
+   "MoM %": 0.685714,
+   "YoY %": 0.411984,
+   "Rank": 6,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-04-01; article reports +41% YoY"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "Others",
+   "Units": 20187,
+   "Market share %": 0.105724,
+   "MoM %": 0.556318,
+   "YoY %": 0.619625,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-03",
+   "Brand": "Industry Total",
+   "Units": 190941,
+   "Market share %": 1,
+   "MoM %": 0.709715,
+   "YoY %": 0.465688,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-04-01"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "Ather",
+   "Units": 27024,
+   "Market share %": 0.181763,
+   "MoM %": -0.242771,
+   "YoY %": 1.052404,
+   "Rank": 3,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-05-01"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "TVS",
+   "Units": 37661,
+   "Market share %": 0.253308,
+   "MoM %": -0.236147,
+   "YoY %": 0.908239,
+   "Rank": 1,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-05-01"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "Bajaj",
+   "Units": 32883,
+   "Market share %": 0.221171,
+   "MoM %": -0.288955,
+   "YoY %": 0.730593,
+   "Rank": 2,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-05-01"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "Hero Vida",
+   "Units": 15230,
+   "Market share %": 0.102437,
+   "MoM %": -0.289447,
+   "YoY %": 1.487343,
+   "Rank": 4,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-05-01"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "Ola Electric",
+   "Units": 12166,
+   "Market share %": 0.081828,
+   "MoM %": 0.20253,
+   "YoY %": -0.382719,
+   "Rank": 5,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-05-01"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "Greaves/Ampere",
+   "Units": 6884,
+   "Market share %": 0.046302,
+   "MoM %": -0.135719,
+   "YoY %": 0.721,
+   "Rank": 6,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-05-01; article reports +72% YoY"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "Others",
+   "Units": 16829,
+   "Market share %": 0.113192,
+   "MoM %": -0.166345,
+   "YoY %": 0.673695,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-04",
+   "Brand": "Industry Total",
+   "Units": 148677,
+   "Market share %": 1,
+   "MoM %": -0.221346,
+   "YoY %": 0.619734,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-05-01"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "Ather",
+   "Units": 28211,
+   "Market share %": 0.165393,
+   "MoM %": 0.043924,
+   "YoY %": 1.197118,
+   "Rank": 3,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-06-02"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "TVS",
+   "Units": 42415,
+   "Market share %": 0.248666,
+   "MoM %": 0.126231,
+   "YoY %": 0.726995,
+   "Rank": 1,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-06-02"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "Bajaj",
+   "Units": 39142,
+   "Market share %": 0.229478,
+   "MoM %": 0.190342,
+   "YoY %": 0.797979,
+   "Rank": 2,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-06-02"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "Hero Vida",
+   "Units": 19051,
+   "Market share %": 0.11169,
+   "MoM %": 0.250886,
+   "YoY %": 1.659269,
+   "Rank": 4,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-06-02"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "Ola Electric",
+   "Units": 15141,
+   "Market share %": 0.088767,
+   "MoM %": 0.244534,
+   "YoY %": -0.181523,
+   "Rank": 5,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-06-02"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "Greaves/Ampere",
+   "Units": 7696,
+   "Market share %": 0.045119,
+   "MoM %": 0.117955,
+   "YoY %": 0.842471,
+   "Rank": 6,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-06-02"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "Others",
+   "Units": 18914,
+   "Market share %": 0.110887,
+   "MoM %": 0.123893,
+   "YoY %": 0.680348,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-05",
+   "Brand": "Industry Total",
+   "Units": 170570,
+   "Market share %": 1,
+   "MoM %": 0.147252,
+   "YoY %": 0.701175,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-06-02"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "Ather",
+   "Units": 31188,
+   "Market share %": 0.161182,
+   "MoM %": 0.105526,
+   "YoY %": 1.149118,
+   "Rank": 3,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-07-01"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "TVS",
+   "Units": 46999,
+   "Market share %": 0.242895,
+   "MoM %": 0.108075,
+   "YoY %": 0.859579,
+   "Rank": 1,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-07-01; article reports +76% YoY"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "Bajaj",
+   "Units": 43234,
+   "Market share %": 0.223437,
+   "MoM %": 0.104542,
+   "YoY %": 0.879412,
+   "Rank": 2,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-07-01"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "Hero Vida",
+   "Units": 21792,
+   "Market share %": 0.112623,
+   "MoM %": 0.143877,
+   "YoY %": 1.843424,
+   "Rank": 4,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-07-01"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "Ola Electric",
+   "Units": 16144,
+   "Market share %": 0.083434,
+   "MoM %": 0.066244,
+   "YoY %": -0.200357,
+   "Rank": 5,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-07-01"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "Greaves/Ampere",
+   "Units": 10928,
+   "Market share %": 0.056477,
+   "MoM %": 0.419958,
+   "YoY %": 1.602524,
+   "Rank": 6,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-07-01"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "Others",
+   "Units": 23210,
+   "Market share %": 0.119951,
+   "MoM %": 0.227133,
+   "YoY %": 1.22318,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-06",
+   "Brand": "Industry Total",
+   "Units": 193495,
+   "Market share %": 1,
+   "MoM %": 0.134402,
+   "YoY %": 0.837874,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-07-01"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "Ather",
+   "Units": 28596,
+   "Market share %": 0.148977,
+   "MoM %": -0.083109,
+   "YoY %": 0.760729,
+   "Rank": 3,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN pulled 2026-08-01, first report; identical to Autocar Pro 2026-08-01 article; reported YoY +60%"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "TVS",
+   "Units": 52108,
+   "Market share %": 0.271468,
+   "MoM %": 0.108704,
+   "YoY %": 1.342775,
+   "Rank": 1,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN pulled 2026-08-01, first report; identical to Autocar Pro 2026-08-01 article; reported YoY +121%"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "Bajaj",
+   "Units": 43224,
+   "Market share %": 0.225185,
+   "MoM %": -0.000231,
+   "YoY %": 1.19757,
+   "Rank": 2,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN pulled 2026-08-01, first report; identical to Autocar Pro 2026-08-01 article; reported YoY +110%"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "Hero Vida",
+   "Units": 20934,
+   "Market share %": 0.10906,
+   "MoM %": -0.039372,
+   "YoY %": 0.994664,
+   "Rank": 4,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN pulled 2026-08-01, first report; identical to Autocar Pro 2026-08-01 article; reported YoY +93%"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "Ola Electric",
+   "Units": 13113,
+   "Market share %": 0.068315,
+   "MoM %": -0.187748,
+   "YoY %": -0.265378,
+   "Rank": 5,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN pulled 2026-08-01, first report; identical to Autocar Pro 2026-08-01 article; reported YoY -29%"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "Greaves/Ampere",
+   "Units": 9596,
+   "Market share %": 0.049992,
+   "MoM %": -0.121889,
+   "YoY %": 1.286395,
+   "Rank": 6,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN pulled 2026-08-01, first report; identical to Autocar Pro 2026-08-01 article; reported YoY +125%"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "Others",
+   "Units": 24378,
+   "Market share %": 0.127002,
+   "MoM %": 0.050323,
+   "YoY %": 0.993295,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-07",
+   "Brand": "Industry Total",
+   "Units": 191949,
+   "Market share %": 1,
+   "MoM %": -0.00799,
+   "YoY %": 0.864959,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN pulled 2026-08-01, first report; identical to Autocar Pro 2026-08-01 article; reported YoY ~+77%"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "Ather",
+   "Units": 28708,
+   "Market share %": 0.156929,
+   "MoM %": 0.003917,
+   "YoY %": 0.607751,
+   "Rank": 3,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-09-01"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "TVS",
+   "Units": 48873,
+   "Market share %": 0.267159,
+   "MoM %": -0.062083,
+   "YoY %": 1.02902,
+   "Rank": 1,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-09-01; article reports +91% YoY"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "Bajaj",
+   "Units": 41019,
+   "Market share %": 0.224226,
+   "MoM %": -0.051013,
+   "YoY %": 2.496931,
+   "Rank": 2,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-09-01"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "Hero Vida",
+   "Units": 18978,
+   "Market share %": 0.103741,
+   "MoM %": -0.093437,
+   "YoY %": 0.425524,
+   "Rank": 4,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-09-01"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "Ola Electric",
+   "Units": 13849,
+   "Market share %": 0.075704,
+   "MoM %": 0.056128,
+   "YoY %": -0.27003,
+   "Rank": 5,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-09-01"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "Greaves/Ampere",
+   "Units": 8612,
+   "Market share %": 0.047077,
+   "MoM %": -0.102543,
+   "YoY %": 0.914629,
+   "Rank": 6,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-09-01"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "Others",
+   "Units": 22897,
+   "Market share %": 0.125164,
+   "MoM %": -0.060751,
+   "YoY %": 0.653213,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-08",
+   "Brand": "Industry Total",
+   "Units": 182936,
+   "Market share %": 1,
+   "MoM %": -0.046955,
+   "YoY %": 0.75384,
+   "Rank": null,
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "Notes": "Reported by Autocar Professional citing VAHAN. VAHAN, first report published 2026-09-01; article reports +67% YoY"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "Ather",
+   "Units": 30477,
+   "Market share %": 0.14983,
+   "MoM %": 0.06162,
+   "YoY %": 0.682975,
+   "Rank": 3,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN compiled by Nuvama via Autocar Pro (2026-10-01); EVFY article 2026-10-03; reported YoY +57%"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "TVS",
+   "Units": 53989,
+   "Market share %": 0.265418,
+   "MoM %": 0.104679,
+   "YoY %": 1.401539,
+   "Rank": 1,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN compiled by Nuvama via Autocar Pro (2026-10-01); EVFY article 2026-10-03; reported YoY +126%"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "Bajaj",
+   "Units": 48383,
+   "Market share %": 0.237858,
+   "MoM %": 0.179527,
+   "YoY %": 1.478764,
+   "Rank": 2,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN compiled by Nuvama via Autocar Pro (2026-10-01); EVFY article 2026-10-03; reported YoY +139%"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "Hero Vida",
+   "Units": 24305,
+   "Market share %": 0.119487,
+   "MoM %": 0.280693,
+   "YoY %": 0.90837,
+   "Rank": 4,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN compiled by Nuvama via Autocar Pro (2026-10-01); EVFY article 2026-10-03; reported YoY +83%"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "Ola Electric",
+   "Units": 13449,
+   "Market share %": 0.066117,
+   "MoM %": -0.028883,
+   "YoY %": 0.005834,
+   "Rank": 5,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN compiled by Nuvama via Autocar Pro (2026-10-01); EVFY article 2026-10-03; reported YoY -3%"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "Greaves/Ampere",
+   "Units": 9317,
+   "Market share %": 0.045804,
+   "MoM %": 0.081863,
+   "YoY %": 1.181456,
+   "Rank": 6,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN compiled by Nuvama via Autocar Pro (2026-10-01); EVFY article 2026-10-03; reported YoY +114%"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "Others",
+   "Units": 23491,
+   "Market share %": 0.115485,
+   "MoM %": 0.025942,
+   "YoY %": 0.731226,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-09",
+   "Brand": "Industry Total",
+   "Units": 203411,
+   "Market share %": 1,
+   "MoM %": 0.111924,
+   "YoY %": 0.954822,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN compiled by Nuvama via Autocar Pro (2026-10-01); EVFY article 2026-10-03; reported YoY +85%"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "Ather",
+   "Units": 31796,
+   "Market share %": 0.142043,
+   "MoM %": 0.043279,
+   "YoY %": 0.133103,
+   "Rank": 3,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-11-02, first report"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "TVS",
+   "Units": 60429,
+   "Market share %": 0.269957,
+   "MoM %": 0.119284,
+   "YoY %": 1.049552,
+   "Rank": 1,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-11-02, first report"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "Bajaj",
+   "Units": 49067,
+   "Market share %": 0.219199,
+   "MoM %": 0.014137,
+   "YoY %": 0.574275,
+   "Rank": 2,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-11-02, first report"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "Hero Vida",
+   "Units": 29901,
+   "Market share %": 0.133578,
+   "MoM %": 0.230241,
+   "YoY %": 0.876553,
+   "Rank": 4,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-11-02, first report"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "Ola Electric",
+   "Units": 12096,
+   "Market share %": 0.054037,
+   "MoM %": -0.100602,
+   "YoY %": -0.245603,
+   "Rank": 5,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-11-02, first report"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "Greaves/Ampere",
+   "Units": 10838,
+   "Market share %": 0.048417,
+   "MoM %": 0.16325,
+   "YoY %": 0.420632,
+   "Rank": 6,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-11-02, first report; reported YoY +40%"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "Others",
+   "Units": 29720,
+   "Market share %": 0.132769,
+   "MoM %": 0.265165,
+   "YoY %": 0.929494,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-10",
+   "Brand": "Industry Total",
+   "Units": 223847,
+   "Market share %": 1,
+   "MoM %": 0.100467,
+   "YoY %": 0.557597,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-11-02, first report"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "Ather",
+   "Units": 32758,
+   "Market share %": 0.146501,
+   "MoM %": 0.030255,
+   "YoY %": 0.611868,
+   "Rank": 3,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-12-01, first report; reported YoY +47.7%"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "TVS",
+   "Units": 58679,
+   "Market share %": 0.262426,
+   "MoM %": -0.02896,
+   "YoY %": 0.936026,
+   "Rank": 1,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-12-01, first report; reported YoY +81.7%"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "Bajaj",
+   "Units": 52342,
+   "Market share %": 0.234086,
+   "MoM %": 0.066745,
+   "YoY %": 1.050537,
+   "Rank": 2,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-12-01, first report; reported YoY +95.2%"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "Hero Vida",
+   "Units": 28019,
+   "Market share %": 0.125307,
+   "MoM %": -0.062941,
+   "YoY %": 1.296828,
+   "Rank": 4,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-12-01, first report; reported YoY +117.8%"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "Ola Electric",
+   "Units": 8771,
+   "Market share %": 0.039226,
+   "MoM %": -0.274884,
+   "YoY %": 0.044167,
+   "Rank": 6,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-12-01, first report; reported YoY -1.3%"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "Greaves/Ampere",
+   "Units": 12696,
+   "Market share %": 0.056779,
+   "MoM %": 0.171434,
+   "YoY %": 1.203019,
+   "Rank": 5,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-12-01, first report"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "Others",
+   "Units": 30337,
+   "Market share %": 0.135674,
+   "MoM %": 0.02076,
+   "YoY %": 1.117175,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "calculated: Others = Industry Total minus the six named brands (formula in Units cell)"
+  },
+  {
+   "Month": "2026-11",
+   "Brand": "Industry Total",
+   "Units": 223602,
+   "Market share %": 1,
+   "MoM %": -0.001094,
+   "YoY %": 0.913598,
+   "Rank": null,
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "Notes": "Reported by EVFY citing VAHAN. VAHAN, EVFY article 2026-12-01, first report; reported YoY +79% vs Nov 2025 revised 1,24,914"
+  }
+ ],
+ "Quarterly_Financials": [
+  {
+   "Quarter": "Q1 FY26",
+   "Revenue from ops (Rs Cr)": 644.58,
+   "Other income": 28.33,
+   "Total income": 672.91,
+   "Gross margin %": 0.23009,
+   "EBITDA": -105.97,
+   "EBITDA margin %": -0.15748,
+   "EBITDA ex other income": -134.3,
+   "PAT": -178.23,
+   "Wholesale units": 46078,
+   "Revenue per vehicle": 121729,
+   "Non-vehicle revenue %": 0.129816,
+   "Cash and investments": null,
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3f8b86d7-2038-446b-b038-83a638e256b0.pdf",
+   "Notes": "Basis: standalone. KPI deck: https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=e855d289-27da-4643-9733-14677653f2d6.pdf. Total income = Revenue + Other income (equals filed total). calculated: Gross margin % = (Total income - materials - stock-in-trade purchases - inventory change)/Total income, the company's Adjusted Gross Margin definition. EBITDA (company definition, includes other income) = PBT before exceptional + finance costs + D&A. EBITDA margin % = EBITDA/Total income. EBITDA ex other income = EBITDA - Other income. Revenue per vehicle = company KPI 'revenue per unit of 2W vehicle sold' in Rs (vehicle revenue/units). Non-vehicle revenue % = 1 - Revenue per vehicle x Wholesale units / Revenue. Cash and investments = cash and cash equivalents + other bank balances + current investments (excludes other financial assets). Line items in Ref_Inputs. Calculated EBITDA matches the company deck. Deck non-vehicle share 13% in the KPI table, 12% on another slide. Cash and investments: no balance sheet in June-quarter filings."
+  },
+  {
+   "Quarter": "Q2 FY26",
+   "Revenue from ops (Rs Cr)": 898.88,
+   "Other income": 41.79,
+   "Total income": 940.67,
+   "Gross margin %": 0.223862,
+   "EBITDA": -90.76,
+   "EBITDA margin %": -0.096484,
+   "EBITDA ex other income": -132.55,
+   "PAT": -154.07,
+   "Wholesale units": 65595,
+   "Revenue per vehicle": 120183,
+   "Non-vehicle revenue %": 0.122975,
+   "Cash and investments": 1272.8,
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8b95011c-a3cb-467d-9f8a-b18f4d0c3bf3.pdf",
+   "Notes": "Basis: standalone. KPI deck: https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c4dc5d9f-6485-4be0-bcdb-a02441583c32.pdf. Total income = Revenue + Other income (equals filed total). calculated: Gross margin % = (Total income - materials - stock-in-trade purchases - inventory change)/Total income, the company's Adjusted Gross Margin definition. EBITDA (company definition, includes other income) = PBT before exceptional + finance costs + D&A. EBITDA margin % = EBITDA/Total income. EBITDA ex other income = EBITDA - Other income. Revenue per vehicle = company KPI 'revenue per unit of 2W vehicle sold' in Rs (vehicle revenue/units). Non-vehicle revenue % = 1 - Revenue per vehicle x Wholesale units / Revenue. Cash and investments = cash and cash equivalents + other bank balances + current investments (excludes other financial assets). Line items in Ref_Inputs. Calculated EBITDA matches the company deck. Deck non-vehicle share 12%. Cash and investments from 30 Sep 2025 balance sheet (INR million /10). Adding other current financial assets of Rs 1,428.6 Cr gives 2,701.4 Cr (calculated)."
+  },
+  {
+   "Quarter": "Q3 FY26",
+   "Revenue from ops (Rs Cr)": 953.64,
+   "Other income": 42.09,
+   "Total income": 995.73,
+   "Gross margin %": 0.252428,
+   "EBITDA": -29.84,
+   "EBITDA margin %": -0.029968,
+   "EBITDA ex other income": -71.93,
+   "PAT": -84.64,
+   "Wholesale units": 67851,
+   "Revenue per vehicle": 120733.68674,
+   "Non-vehicle revenue %": 0.140986,
+   "Cash and investments": null,
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=70ad06ac-e003-4eab-b069-f178da85cf14.pdf",
+   "Notes": "Basis: standalone. KPI deck: https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2aa51138-014a-47b2-8b46-d6392bbbd296.pdf. Total income = Revenue + Other income (equals filed total). calculated: Gross margin % = (Total income - materials - stock-in-trade purchases - inventory change)/Total income, the company's Adjusted Gross Margin definition. EBITDA (company definition, includes other income) = PBT before exceptional + finance costs + D&A. EBITDA margin % = EBITDA/Total income. EBITDA ex other income = EBITDA - Other income. Revenue per vehicle = company KPI 'revenue per unit of 2W vehicle sold' in Rs (vehicle revenue/units). Non-vehicle revenue % = 1 - Revenue per vehicle x Wholesale units / Revenue. Cash and investments = cash and cash equivalents + other bank balances + current investments (excludes other financial assets). Line items in Ref_Inputs. Other income 42.09 as shown in Q4 FY26 filing comparative; Screener standalone shows 37.05 (likely reclassified); used filing because 953.64 + 42.09 = 995.73 matches the Q3 press release total income of Rs 995.7 Cr. PAT includes exceptional item 5.04. Company reports AGM 25%, EBITDA margin (3%), non-vehicle 14%. Revenue per vehicle derived from 9M and H1 KPIs (calculated). Cash and investments: no balance sheet in December-quarter filings."
+  },
+  {
+   "Quarter": "Q4 FY26",
+   "Revenue from ops (Rs Cr)": 1174.66,
+   "Other income": 39.11,
+   "Total income": 1213.77,
+   "Gross margin %": 0.25434,
+   "EBITDA": -30.47,
+   "EBITDA margin %": -0.025104,
+   "EBITDA ex other income": -69.58,
+   "PAT": -100.23,
+   "Wholesale units": 83418,
+   "Revenue per vehicle": 122672.956676,
+   "Non-vehicle revenue %": 0.128843,
+   "Cash and investments": 1375.16,
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=70ad06ac-e003-4eab-b069-f178da85cf14.pdf",
+   "Notes": "Basis: standalone. KPI deck: https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=088eb40a-f3fc-4124-91d6-d5ebfc2f06a0.pdf. Total income = Revenue + Other income (equals filed total). calculated: Gross margin % = (Total income - materials - stock-in-trade purchases - inventory change)/Total income, the company's Adjusted Gross Margin definition. EBITDA (company definition, includes other income) = PBT before exceptional + finance costs + D&A. EBITDA margin % = EBITDA/Total income. EBITDA ex other income = EBITDA - Other income. Revenue per vehicle = company KPI 'revenue per unit of 2W vehicle sold' in Rs (vehicle revenue/units). Non-vehicle revenue % = 1 - Revenue per vehicle x Wholesale units / Revenue. Cash and investments = cash and cash equivalents + other bank balances + current investments (excludes other financial assets). Line items in Ref_Inputs. Company reports AGM 25.4%, EBITDA margin (2.5%); quarterly non-vehicle % not given (FY26 13%). Revenue per vehicle derived from FY26 and 9M KPIs (calculated). Cash and investments from 31 Mar 2026 balance sheet; adding other current financial assets 1,300 Cr gives 2,675.2 Cr (calculated). The filing says Rs 1,615 Cr of unused IPO money was in bank fixed deposits."
+  },
+  {
+   "Quarter": "Q1 FY27",
+   "Revenue from ops (Rs Cr)": 1216.92,
+   "Other income": 42.73,
+   "Total income": 1259.65,
+   "Gross margin %": 0.224046,
+   "EBITDA": 9.45,
+   "EBITDA margin %": 0.007502,
+   "EBITDA ex other income": -33.28,
+   "PAT": -51.09,
+   "Wholesale units": 83173,
+   "Revenue per vehicle": 125891,
+   "Non-vehicle revenue %": 0.139571,
+   "Cash and investments": null,
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3f8b86d7-2038-446b-b038-83a638e256b0.pdf",
+   "Notes": "Basis: consolidated. KPI deck: https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=cd13c646-8fd4-4558-b6e3-2f20399bc8ed.pdf. Total income = Revenue + Other income (equals filed total). calculated: Gross margin % = (Total income - materials - stock-in-trade purchases - inventory change)/Total income, the company's Adjusted Gross Margin definition. EBITDA (company definition, includes other income) = PBT before exceptional + finance costs + D&A. EBITDA margin % = EBITDA/Total income. EBITDA ex other income = EBITDA - Other income. Revenue per vehicle = company KPI 'revenue per unit of 2W vehicle sold' in Rs (vehicle revenue/units). Non-vehicle revenue % = 1 - Revenue per vehicle x Wholesale units / Revenue. Cash and investments = cash and cash equivalents + other bank balances + current investments (excludes other financial assets). Line items in Ref_Inputs. First consolidated quarter (subsidiaries Ather Insurance Ltd and Ather Energy Hong Kong Ltd). Standalone PAT (50.87). Company reports AGM 22.4%, EBITDA 9.45 Cr (0.8%), non-vehicle 14%. Cash and investments: no balance sheet in June-quarter filings."
+  },
+  {
+   "Quarter": "Q2 FY27",
+   "Revenue from ops (Rs Cr)": 1464.24,
+   "Other income": 62.71,
+   "Total income": 1526.95,
+   "Gross margin %": 0.240283,
+   "EBITDA": 74.17,
+   "EBITDA margin %": 0.048574,
+   "EBITDA ex other income": 11.46,
+   "PAT": 1.26,
+   "Wholesale units": 93211,
+   "Revenue per vehicle": 133507,
+   "Non-vehicle revenue %": 0.150117,
+   "Cash and investments": 3021.37,
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8b95011c-a3cb-467d-9f8a-b18f4d0c3bf3.pdf",
+   "Notes": "Basis: consolidated. KPI deck: https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=e53cb3ae-2082-40f2-ba3b-8e4ff342075b.pdf. Total income = Revenue + Other income (equals filed total). calculated: Gross margin % = (Total income - materials - stock-in-trade purchases - inventory change)/Total income, the company's Adjusted Gross Margin definition. EBITDA (company definition, includes other income) = PBT before exceptional + finance costs + D&A. EBITDA margin % = EBITDA/Total income. EBITDA ex other income = EBITDA - Other income. Revenue per vehicle = company KPI 'revenue per unit of 2W vehicle sold' in Rs (vehicle revenue/units). Non-vehicle revenue % = 1 - Revenue per vehicle x Wholesale units / Revenue. Cash and investments = cash and cash equivalents + other bank balances + current investments (excludes other financial assets). Line items in Ref_Inputs. Company reports AGM 24%, EBITDA 74.17 Cr (4.9%), vehicle/non-vehicle 85/15. Cash and investments from 30 Sep 2026 consolidated balance sheet (after the July 2026 QIP); adding other financial assets 1,224.5 Cr gives 4,245.9 Cr (calculated)."
+  }
+ ],
+ "Peers_Valuation": [
+  {
+   "Company": "Ather Energy",
+   "Share price": 2056,
+   "Date": "2026-12-16 10:20 IST",
+   "Market cap (Rs Cr)": 81700,
+   "Net cash/debt": -2059,
+   "EV": 79641,
+   "TTM revenue": 4809.46,
+   "EV/Sales": 16.559239,
+   "TTM EBITDA margin %": -0.03396,
+   "Source URL": "https://www.screener.in/company/ATHERENERG/consolidated/",
+   "Notes": "Price and market cap: Screener page, 16 Dec 2026 10:20 IST. calculated: Net cash/debt = Borrowings - Cash equivalents - Investments at 30 Sep 2026 (positive = net debt, negative = net cash), consolidated, Screener. EV = Market cap + Net cash/debt. TTM revenue = sum of Q3 FY26 to Q2 FY27 sales. EV/Sales = EV / TTM revenue. TTM EBITDA margin % = TTM operating profit (excludes other income) / TTM revenue. Inputs in Ref_Inputs. Google Finance 10:29 IST: 2,061.40 / ~81,914 Cr (cross-check, not used). Screener borrowings 962 vs 820.95 in the Q2 FY27 results balance sheet (541.97 non-current + 278.98 current); the gap is probably lease liabilities, not verified. Q3 FY26 in TTM is standalone."
+  },
+  {
+   "Company": "TVS Motor",
+   "Share price": 4392,
+   "Date": "2026-12-16 10:20 IST",
+   "Market cap (Rs Cr)": 208644,
+   "Net cash/debt": 30861,
+   "EV": 239505,
+   "TTM revenue": 65579,
+   "EV/Sales": 3.65216,
+   "TTM EBITDA margin %": 0.144909,
+   "Source URL": "https://www.screener.in/company/TVSMOTOR/consolidated/",
+   "Notes": "Price and market cap: Screener page, 16 Dec 2026 10:20 IST. calculated: Net cash/debt = Borrowings - Cash equivalents - Investments at 30 Sep 2026 (positive = net debt, negative = net cash), consolidated, Screener. EV = Market cap + Net cash/debt. TTM revenue = sum of Q3 FY26 to Q2 FY27 sales. EV/Sales = EV / TTM revenue. TTM EBITDA margin % = TTM operating profit (excludes other income) / TTM revenue. Inputs in Ref_Inputs. Google Finance: 4,381.50 / ~2,08,000 Cr. Consolidated borrowings 39,453 Cr are mostly TVS Credit (NBFC) debt; on standalone (borrowings 6,232, cash 1,993, investments 14,345 incl. subsidiaries at cost) net cash would be 10,106 Cr (calculated). Consolidated revenue includes finance income."
+  },
+  {
+   "Company": "Bajaj Auto",
+   "Share price": 10570,
+   "Date": "2026-12-16 10:20 IST",
+   "Market cap (Rs Cr)": 290455,
+   "Net cash/debt": -74,
+   "EV": 290381,
+   "TTM revenue": 80851,
+   "EV/Sales": 3.591557,
+   "TTM EBITDA margin %": 0.200727,
+   "Source URL": "https://www.screener.in/company/BAJAJ-AUTO/consolidated/",
+   "Notes": "Price and market cap: Screener page, 16 Dec 2026 10:20 IST. calculated: Net cash/debt = Borrowings - Cash equivalents - Investments at 30 Sep 2026 (positive = net debt, negative = net cash), consolidated, Screener. EV = Market cap + Net cash/debt. TTM revenue = sum of Q3 FY26 to Q2 FY27 sales. EV/Sales = EV / TTM revenue. TTM EBITDA margin % = TTM operating profit (excludes other income) / TTM revenue. Inputs in Ref_Inputs. Google Finance: 10,556 / ~2,95,000 Cr (gap larger than price difference; share counts differ, likely buyback). Consolidated borrowings mostly captive finance; standalone borrowings 401, cash 823, investments 29,107."
+  },
+  {
+   "Company": "Hero MotoCorp",
+   "Share price": 5294,
+   "Date": "2026-12-16 10:20 IST",
+   "Market cap (Rs Cr)": 105975,
+   "Net cash/debt": -20683,
+   "EV": 85292,
+   "TTM revenue": 53561,
+   "EV/Sales": 1.592427,
+   "TTM EBITDA margin %": 0.136685,
+   "Source URL": "https://www.screener.in/company/HEROMOTOCO/consolidated/",
+   "Notes": "Price and market cap: Screener page, 16 Dec 2026 10:20 IST. calculated: Net cash/debt = Borrowings - Cash equivalents - Investments at 30 Sep 2026 (positive = net debt, negative = net cash), consolidated, Screener. EV = Market cap + Net cash/debt. TTM revenue = sum of Q3 FY26 to Q2 FY27 sales. EV/Sales = EV / TTM revenue. TTM EBITDA margin % = TTM operating profit (excludes other income) / TTM revenue. Inputs in Ref_Inputs. Google Finance: 5,297 / ~1,06,000 Cr. Investments 21,004 Cr include associates such as Hero FinCorp, not only treasury."
+  },
+  {
+   "Company": "Ola Electric",
+   "Share price": 30.7,
+   "Date": "2026-12-16 10:20 IST",
+   "Market cap (Rs Cr)": 15346,
+   "Net cash/debt": 1289,
+   "EV": 16635,
+   "TTM revenue": 1611,
+   "EV/Sales": 10.325885,
+   "TTM EBITDA margin %": -0.580385,
+   "Source URL": "https://www.screener.in/company/OLAELEC/consolidated/",
+   "Notes": "Price and market cap: Screener page, 16 Dec 2026 10:20 IST. calculated: Net cash/debt = Borrowings - Cash equivalents - Investments at 30 Sep 2026 (positive = net debt, negative = net cash), consolidated, Screener. EV = Market cap + Net cash/debt. TTM revenue = sum of Q3 FY26 to Q2 FY27 sales. EV/Sales = EV / TTM revenue. TTM EBITDA margin % = TTM operating profit (excludes other income) / TTM revenue. Inputs in Ref_Inputs. Google Finance: 30.73 / ~14,324 Cr (7% gap; Ola share count changed recently, not verified on exchange)."
+  }
+ ],
+ "NKSquared_Stake": [
+  {
+   "Quarter end": "pre-IPO (approx 1 yr before RHP i.e. ~Apr 2024)",
+   "Holder name as filed": "NK Squared",
+   "Shares": 26351,
+   "% holding": 0.0265,
+   "Change vs previous quarter": null,
+   "Source URL": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745402636567.pdf",
+   "Notes": "RHP table 'shareholders holding 1% or more ... as of one year prior to the date of this RHP': 50 equity + 26,301 preference shares = 26,351 on fully diluted basis (pre-bonus/pre-split share count; not comparable to later counts). Same table shows Kamath Associates 26,350 (2.65%) and Sachin Bansal 22,516 (2.26%). NK Squared absent from the 'two years prior' table, where Sachin Bansal held 13.65%."
+  },
+  {
+   "Quarter end": "pre-IPO (approx 1 yr before RHP i.e. ~Apr 2024)",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 26350,
+   "% holding": 0.0265,
+   "Change vs previous quarter": null,
+   "Source URL": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745402636567.pdf",
+   "Notes": "RHP 'one year prior' 1%+ holders table: 50 equity + 26,300 preference shares; fully diluted basis; pre-bonus share count."
+  },
+  {
+   "Quarter end": "pre-IPO (RHP dated 2025-04-22)",
+   "Holder name as filed": "NKSquared",
+   "Shares": 6877611,
+   "% holding": 0.0228,
+   "Change vs previous quarter": null,
+   "Source URL": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745402636567.pdf",
+   "Notes": "RHP pre-Offer shareholding of top-10 shareholders as on RHP date; % is pre-Offer on a FULLY DILUTED basis (not comparable to post-listing SHP %). RHP describes NKSquared as held 50% each by Nithin Kamath and Nikhil Kamath. Build-up per RHP: 13,000 bonus shares (260:1 bonus, record date 2024-06-21) + 6,864,561 shares on CCPS conversion (2025-03-08)."
+  },
+  {
+   "Quarter end": "pre-IPO (RHP dated 2025-04-22)",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 6877350,
+   "% holding": 0.0228,
+   "Change vs previous quarter": null,
+   "Source URL": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745402636567.pdf",
+   "Notes": "RHP pre-Offer shareholding, fully diluted basis. RHP: Kamath Associates held 50% each by Nithin Kamath and Nikhil Kamath; NKSquared and Kamath Associates described as affiliates. Build-up per RHP: 13,000 bonus shares + 6,864,300 shares on CCPS conversion (2025-03-08)."
+  },
+  {
+   "Quarter end": "2025-05-02",
+   "Holder name as filed": "Nksquared",
+   "Shares": 6877611,
+   "% holding": 0.0185,
+   "Change vs previous quarter": null,
+   "Source URL": "https://www.bseindia.com/XBRL1/544397_652025171030_SHP.xml",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Pre-listing SHP (Reg 31(1)(a)), report date 2025-05-02, filed 2025-05-06. Filed under Public > Any Others > 'Firm' with tag 'More than 1 percentage of shareholding'. 100% of shares locked in. Total shares 372,459,668.",
+   "Total shares": 372459668
+  },
+  {
+   "Quarter end": "2025-05-02",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 6877350,
+   "% holding": 0.0185,
+   "Change vs previous quarter": null,
+   "Source URL": "https://www.bseindia.com/XBRL1/544397_652025171030_SHP.xml",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Pre-listing SHP; Public > Any Others > Firm; 100% locked in. Total shares 372,459,668.",
+   "Total shares": 372459668
+  },
+  {
+   "Quarter end": "2025-06-30",
+   "Holder name as filed": "Nksquared",
+   "Shares": 6877611,
+   "% holding": 0.0185,
+   "Change vs previous quarter": 0,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_2172025143920_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. First quarterly SHP post listing (filed 2025-07-21). Listed under B(4)(h) Resident Individuals holding nominal share capital in excess of Rs 2 lakh. 6,877,611 shares locked in (100%). Diluted % 1.77. Total shares 372,459,668. Change vs pre-listing: 0 (calculated).",
+   "Total shares": 372459668
+  },
+  {
+   "Quarter end": "2025-06-30",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 6877350,
+   "% holding": 0.0185,
+   "Change vs previous quarter": 0,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_2172025143920_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed under Resident Individuals > Rs 2 lakh. 100% locked in. Diluted % 1.77. Total shares 372,459,668. Change: 0 (calculated).",
+   "Total shares": 372459668
+  },
+  {
+   "Quarter end": "2025-09-30",
+   "Holder name as filed": "Nksquared",
+   "Shares": 6877611,
+   "% holding": 0.0181,
+   "Change vs previous quarter": 0,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_17102025174151_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2025-10-17. 100% locked in. Diluted % 1.76. Total shares 380,324,241. Change vs Jun-25: 0 shares (calculated); % fell only from dilution.",
+   "Total shares": 380324241
+  },
+  {
+   "Quarter end": "2025-09-30",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 6877350,
+   "% holding": 0.0181,
+   "Change vs previous quarter": 0,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_17102025174151_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2025-10-17. 100% locked in. Diluted % 1.76. Total shares 380,324,241. Change vs Jun-25: 0 shares (calculated).",
+   "Total shares": 380324241
+  },
+  {
+   "Quarter end": "2025-12-31",
+   "Holder name as filed": "Nksquared",
+   "Shares": 6877611,
+   "% holding": 0.018,
+   "Change vs previous quarter": 0,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1712026203020_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2026-01-17. No lock-in shown. Diluted % 1.76. Total shares 381,841,151. Change vs Sep-25: 0 shares (calculated).",
+   "Total shares": 381841151
+  },
+  {
+   "Quarter end": "2025-12-31",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 6877350,
+   "% holding": 0.018,
+   "Change vs previous quarter": 0,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1712026203020_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2026-01-17. Diluted % 1.76. Total shares 381,841,151. Change vs Sep-25: 0 shares (calculated).",
+   "Total shares": 381841151
+  },
+  {
+   "Quarter end": "2026-03-31",
+   "Holder name as filed": "Nksquared",
+   "Shares": 5890008,
+   "% holding": 0.0154,
+   "Change vs previous quarter": -987603,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_2042026162115_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2026-04-20. Diluted % 1.51. Total shares 382,673,164. Change vs Dec-25: -987,603 shares (calculated: 5,890,008 - 6,877,611).",
+   "Total shares": 382673164
+  },
+  {
+   "Quarter end": "2026-03-31",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 5884925,
+   "% holding": 0.0154,
+   "Change vs previous quarter": -992425,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_2042026162115_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2026-04-20. Diluted % 1.51. Total shares 382,673,164. Change vs Dec-25: -992,425 shares (calculated: 5,884,925 - 6,877,350).",
+   "Total shares": 382673164
+  },
+  {
+   "Quarter end": "2026-06-30",
+   "Holder name as filed": "Nksquared",
+   "Shares": 4996079,
+   "% holding": 0.013,
+   "Change vs previous quarter": -893929,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1072026183133_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2026-07-10. Diluted % 1.28. Total shares 383,120,970. Change vs Mar-26: -893,929 shares (calculated).",
+   "Total shares": 383120970
+  },
+  {
+   "Quarter end": "2026-06-30",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 5068403,
+   "% holding": 0.0132,
+   "Change vs previous quarter": -816522,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1072026183133_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Filed 2026-07-10. Diluted % 1.30. Total shares 383,120,970. Change vs Mar-26: -816,522 shares (calculated).",
+   "Total shares": 383120970
+  },
+  {
+   "Quarter end": "2026-07-20 (interim allotment SHP; not a quarter end)",
+   "Holder name as filed": "Nksquared .",
+   "Shares": 4720013,
+   "% holding": 0.012,
+   "Change vs previous quarter": -276066,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_287202617022_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Interim SHP with report date 2026-07-20 (filed 2026-07-28; BSE qtrid 130.01), filed for an allotment. Name filed with a trailing ' .'. Diluted % 1.18. Total shares 394,125,309. Change vs Jun-26: -276,066 shares (calculated).",
+   "Total shares": 394125309
+  },
+  {
+   "Quarter end": "2026-07-20 (interim allotment SHP; not a quarter end)",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 4792079,
+   "% holding": 0.0122,
+   "Change vs previous quarter": -276324,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_287202617022_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. Interim SHP 2026-07-20. Diluted % 1.19. Total shares 394,125,309. Change vs Jun-26: -276,324 shares (calculated).",
+   "Total shares": 394125309
+  },
+  {
+   "Quarter end": "2026-09-30",
+   "Holder name as filed": "Nksquared",
+   "Shares": 4230943,
+   "% holding": 0.0107,
+   "Change vs previous quarter": -489070,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1510202617430_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. LATEST. Filed 2026-10-15. Listed under B(4)(h) Resident Individuals > Rs 2 lakh. Diluted % 1.03 (diluted base 410,788,081 incl. 7,936,507 warrant shares and 6,247,823 ESOPs). Total shares 396,603,751 (also on BSE summary page https://www.bseindia.com/corporates/shpSecurities.aspx?scripcd=544397&qtrid=131.00). Change vs Jun-26 quarter-end: -765,136 shares (calculated); vs 20-Jul-26 interim: -489,070.",
+   "Total shares": 396603751
+  },
+  {
+   "Quarter end": "2026-09-30",
+   "Holder name as filed": "Kamath Associates",
+   "Shares": 4303719,
+   "% holding": 0.0109,
+   "Change vs previous quarter": -488360,
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1510202617430_SP.html",
+   "Notes": "calculated: Change = Shares minus the same holder's Shares in the previous filing above. LATEST. Filed 2026-10-15. Diluted % 1.05. Total shares 396,603,751. Change vs Jun-26: -764,684 shares (calculated); vs 20-Jul-26 interim: -488,360.",
+   "Total shares": 396603751
+  }
+ ],
+ "Sources_and_Gaps": [
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/news/electric-scooter-sales-india-november-2026",
+   "What it supported, or what is missing and why": "2026-11 EVFY : all Nov 2026 rows; reported YoY %; Nov 2025 revised total 1,24,914."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/blogs/electric-scooter-sales-in-india-in-october-2026-tvs-leads-with-record-60429-units-vida-closes-on-ather",
+   "What it supported, or what is missing and why": "2026-10 EVFY : all Oct 2026 rows; Oct 2025 revised brand units."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/news/indias-electric-two-wheeler-sales-hit-203-lakh-in-september-2026-tvs-leads-bajaj-closes-the-gap-ola-slips-to-66-share",
+   "What it supported, or what is missing and why": "2026-09 EVFY : all Sep 2026 rows; reported YoY %."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis/electric-2w-sales-grow-67-percent-in-august-but-down-11-percent-on-record-july-retails-134423",
+   "What it supported, or what is missing and why": "2026-08 ACP : all Aug 2026 rows; revised July 2026; revised Aug 2025."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/blogs/tvs-just-had-its-best-month-ever--indias-ev-two-wheeler-boom-explained",
+   "What it supported, or what is missing and why": "2026-07 EVFY : all Jul 2026 rows; reported YoY %."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-record-52000-e-scooters-in-july-e-2w-demand-jumps-77-percent-to-192000-units-133858",
+   "What it supported, or what is missing and why": "2026-07 ACP : cross-check (identical July 2026 numbers); revised July 2025 brand units; revised Apr to Jun 2026 brand units."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-and-bajaj-sell-90000-e-scooters-in-june-to-power-second-highest-monthly-total-133313",
+   "What it supported, or what is missing and why": "2026-06 ACP : all Jun 2026 rows; revised Jun 2025."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/petrol-price-hikes-accelerate-e-2w-sales-for-tvs-bajaj-ather-hero-vida-ola-and-gem-in-may-132889",
+   "What it supported, or what is missing and why": "2026-05 ACP : all May 2026 rows; revised May 2025."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-bajaj-ather-and-hero-vida-open-fy2027-with-strong-e-2w-sales-ola-sells-12000-units-132362",
+   "What it supported, or what is missing and why": "2026-04 ACP : all Apr 2026 rows; revised Apr 2025; revised Mar 2026."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-bajaj-ather-hero-vida-power-record-e-2w-sales-in-march-190941-units-131893",
+   "What it supported, or what is missing and why": "2026-03 ACP : all Mar 2026 rows; revised Mar 2025."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-sells-31600-e-scooters-in-february-for-a-28-share-fy2026-to-see-135-million-e-2w-sales-131434",
+   "What it supported, or what is missing and why": "2026-02 ACP : all Feb 2026 rows; revised Feb 2025; revised Jan 2026."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-opens-cy2026-with-highest-monthly-e-2w-sales-of-34440-units-130918",
+   "What it supported, or what is missing and why": "2026-01 ACP : all Jan 2026 rows; revised Jan 2025 brand units."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/blogs/december-electric-2w-sales-2025--bajaj-slips-ola-back-in-action",
+   "What it supported, or what is missing and why": "2025-12 EVFY : Dec 2025 brand rows."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.newsbytesapp.com/news/auto/tvs-leads-electric-2-wheeler-market-with-27-5-growth-in-december/story",
+   "What it supported, or what is missing and why": "2025-12 NewsBytes : Dec 2025 total 93,619 (+27.5% YoY); its Bajaj 18,790, Ather 17,052, Ola 9,020 match EVFY."
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-chetak-outsells-ola-and-tvs-to-become-indias-no-1-e2w-oem-in-december-124159",
+   "What it supported, or what is missing and why": "2024-12 (all but Vida)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/ola-regains-no-1-e2w-title-in-january-outsells-tvs-and-bajaj-auto--124703",
+   "What it supported, or what is missing and why": "2025-01 (all Jan 2025; also Dec 2024 Vida 1,022)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-auto-is-no-1-in-february-e2w-sales-cross-a-million-units-for-the-first-time-in-a-fiscal-125187",
+   "What it supported, or what is missing and why": "2025-02"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-auto-is-no-1-e2w-oem-in-march-sells-1124-chetaks-every-day-125653",
+   "What it supported, or what is missing and why": "2025-03"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/e2w-oems-open-fy2026-with-best-ever-april-sales-tvs-is-no-1-for-the-first-time-126188",
+   "What it supported, or what is missing and why": "2025-04"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-tops-electric-2w-sales-for-second-month-in-a-row-126717",
+   "What it supported, or what is missing and why": "2025-05"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-motor-is-no-1-electric-2w-oem-for-three-months-in-a-row-and-q1-fy2026-127257",
+   "What it supported, or what is missing and why": "2025-06"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/electric-2w-sales-cross-700000-in-first-seven-months-of-2025-tvs-tops-in-last-four-127869",
+   "What it supported, or what is missing and why": "2025-07"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-tops-e-2w-sales-for-fifth-month-in-a-row-in-august-ola-and-ather-go-ahead-of-bajaj-128337",
+   "What it supported, or what is missing and why": "2025-08"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-tops-e-2w-sales-for-six-months-running-bajaj-auto-regains-no-2-rank-in-september-129036",
+   "What it supported, or what is missing and why": "2025-09"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-auto-regains-e-2w-crown-industry-clocks-143000-units-in-record-breaking-october-129512",
+   "What it supported, or what is missing and why": "2025-10"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-tops-e-2w-sales-for-seventh-time-this-year-in-november-hero-vida-races-past-ola-129964",
+   "What it supported, or what is missing and why": "2025-11"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/blogs/electric-2w-sales-jan-2026--ather-closes-gap-ola-slips",
+   "What it supported, or what is missing and why": "EVFY Jan to Apr 2026 (brands, no totals): , , ,"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/blogs/electric-2w-sales-february-2026--ola-falls-off-while-ampere-enters-top-5",
+   "What it supported, or what is missing and why": "EVFY Jan to Apr 2026 (brands, no totals): , , ,"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/news/electric-2w-sales-in-india-march-2026--global-oil-crisis-triggers-electric-shift",
+   "What it supported, or what is missing and why": "EVFY Jan to Apr 2026 (brands, no totals): , , ,"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/blogs/ev-scooter-sales-april-2026-india-ola-growth",
+   "What it supported, or what is missing and why": "EVFY Jan to Apr 2026 (brands, no totals): , , ,"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/blogs/ev-two-wheeler-registrations-jump-58-in-may-as-fuel-price-concerns-push-buyers-towards-electric",
+   "What it supported, or what is missing and why": "EVFY May 2026 (rounded total, no Greaves)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.evfy.in/news/india-electric-two-wheeler-sales-august-2026-tvs-overtakes-ola-as-market-cools-16",
+   "What it supported, or what is missing and why": "EVFY Aug 2026 (rounded total, no Greaves)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://e-vehicleinfo.com/electric-scooter-sales-in-india-december-2025/",
+   "What it supported, or what is missing and why": "e-vehicleinfo Dec 2025"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://entrackr.com/news/tvs-leads-december-e2w-sales-ather-falls-20-ola-electric-improves-10962980",
+   "What it supported, or what is missing and why": "Entrackr Dec 2025"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.outlookbusiness.com/news/ola-electric-posts-december-surge-of-9020-registrations-even-as-tvs-bajaj-and-ather-hold-top-slots",
+   "What it supported, or what is missing and why": "Outlook Business Dec 2025"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://evreporter.com/indias-electric-vehicle-sales-trend-december-2025/",
+   "What it supported, or what is missing and why": "EVreporter Dec 2025"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Monthly_Registrations",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/record-128-million-e-2ws-sold-in-cy2025-tvs-bajaj-ather-and-hero-clock-best-ever-retails-130376",
+   "What it supported, or what is missing and why": "ACP CY2025 wrap: (brand table is an image; text gives CY2025 totals only)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-chetak-outsells-ola-and-tvs-to-become-indias-no-1-e2w-oem-in-december-124159",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2024-12"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/ola-regains-no-1-e2w-title-in-january-outsells-tvs-and-bajaj-auto--124703",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2024-12"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-auto-is-no-1-in-february-e2w-sales-cross-a-million-units-for-the-first-time-in-a-fiscal-125187",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-02"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-auto-is-no-1-e2w-oem-in-march-sells-1124-chetaks-every-day-125653",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-03"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/e2w-oems-open-fy2026-with-best-ever-april-sales-tvs-is-no-1-for-the-first-time-126188",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-04"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-tops-electric-2w-sales-for-second-month-in-a-row-126717",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-05"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-motor-is-no-1-electric-2w-oem-for-three-months-in-a-row-and-q1-fy2026-127257",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-06"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/electric-2w-sales-cross-700000-in-first-seven-months-of-2025-tvs-tops-in-last-four-127869",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-07"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-tops-e-2w-sales-for-fifth-month-in-a-row-in-august-ola-and-ather-go-ahead-of-bajaj-128337",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-08"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/tvs-tops-e-2w-sales-for-six-months-running-bajaj-auto-regains-no-2-rank-in-september-129036",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-09"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis-sales/bajaj-auto-regains-e-2w-crown-industry-clocks-143000-units-in-record-breaking-october-129512",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-10"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Ref_Prior_Year",
+   "Source URL": "https://www.autocarpro.in/analysis/tvs-tops-e-2w-sales-for-seventh-time-this-year-in-november-hero-vida-races-past-ola-129964",
+   "What it supported, or what is missing and why": "Autocar Professional report citing VAHAN, units for 2025-11"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=3f8b86d7-2038-446b-b038-83a638e256b0.pdf",
+   "What it supported, or what is missing and why": "Q1 FY27 results (BSE): Q1 FY27 consolidated P&L; Q1 FY26 comparative P&L line items"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8b95011c-a3cb-467d-9f8a-b18f4d0c3bf3.pdf",
+   "What it supported, or what is missing and why": "Q2 FY27 results (BSE): Q2 FY27 consolidated P&L; Q2 FY26 comparative; balance sheet at 30 Sep 2026"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=70ad06ac-e003-4eab-b069-f178da85cf14.pdf",
+   "What it supported, or what is missing and why": "Q4 FY26 results (BSE): Q4 FY26 P&L; Q3 FY26 comparative; balance sheet at 31 Mar 2026; note on unused IPO money in fixed deposits"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=9a343ef9-c6eb-4fee-83cf-e5d261c16d24.pdf",
+   "What it supported, or what is missing and why": "Q2 FY26 results as originally filed (INR million): balance sheet at 30 Sep 2025"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=e855d289-27da-4643-9733-14677653f2d6.pdf",
+   "What it supported, or what is missing and why": "Q1 FY26 investor presentation: revenue per 2W unit 1,21,729; non-vehicle 13%/12%"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=c4dc5d9f-6485-4be0-bcdb-a02441583c32.pdf",
+   "What it supported, or what is missing and why": "Q2 FY26 investor presentation: H1 FY26 revenue per 2W unit 1,20,821 and 1,11,673 vehicles; non-vehicle 12%"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2aa51138-014a-47b2-8b46-d6392bbbd296.pdf",
+   "What it supported, or what is missing and why": "Q3 FY26 investor presentation: 9M FY26 revenue per 2W unit 1,20,788 and 1,79,524 vehicles; non-vehicle 14%; EBITDA margin (3%)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=088eb40a-f3fc-4124-91d6-d5ebfc2f06a0.pdf",
+   "What it supported, or what is missing and why": "Q4 FY26 investor presentation: FY26 revenue per 2W unit 1,21,386 and 2,62,942 vehicles; AGM 25.4%; FY26 EBITDA (257)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=cd13c646-8fd4-4558-b6e3-2f20399bc8ed.pdf",
+   "What it supported, or what is missing and why": "Q1 FY27 investor presentation: revenue per 2W unit 1,25,891; units 83,173; AGM 22.4%; EBITDA 9.45 (0.8%); restates Q1 FY26 rev per unit as 1,21,751"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=e53cb3ae-2082-40f2-ba3b-8e4ff342075b.pdf",
+   "What it supported, or what is missing and why": "Q2 FY27 investor presentation: revenue per 2W unit 1,33,507 (Q2 FY26 1,20,183); units for FY26 quarters and Q2 FY27; AGM 24.0%; EBITDA 74.17 (4.9%); vehicle/non-vehicle 85/15"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Quarterly_Financials",
+   "Source URL": "https://www.screener.in/company/ATHERENERG/",
+   "What it supported, or what is missing and why": "Cross-check: Screener standalone Q3 FY26 other income 37.05 vs 42.09 in the filing (filing used)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/ATHERENERG/consolidated/",
+   "What it supported, or what is missing and why": "Ather price (Rs 2,056), market cap (81,700), consolidated quarterly sales/op profit/other income for Mar 2026, Jun 2026, Sep 2026; Sep 2026 and Mar 2026 borrowings, investments"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/ATHERENERG/",
+   "What it supported, or what is missing and why": "Ather STANDALONE Dec 2025 quarter (sales 953.64, op profit -71.93, other income 37.05); standalone TTM 4,809 / -163"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/TVSMOTOR/consolidated/",
+   "What it supported, or what is missing and why": "TVS price (4,392), mcap (2,08,644), quarterly sales/op profit, consolidated borrowings/investments"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/TVSMOTOR/",
+   "What it supported, or what is missing and why": "TVS STANDALONE borrowings (6,232 Sep 2026) and investments"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/BAJAJ-AUTO/consolidated/",
+   "What it supported, or what is missing and why": "Bajaj price (10,570), mcap (2,90,455), quarterly sales/op profit, consolidated borrowings/investments"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/BAJAJ-AUTO/",
+   "What it supported, or what is missing and why": "Bajaj STANDALONE borrowings (401 Sep 2026) and investments"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/HEROMOTOCO/consolidated/",
+   "What it supported, or what is missing and why": "Hero price (5,294), mcap (1,05,975), quarterly sales/op profit, borrowings/investments"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/company/OLAELEC/consolidated/",
+   "What it supported, or what is missing and why": "Ola price (30.70), mcap (15,346), quarterly sales/op profit, borrowings; Screener TTM 1,611 / -935"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=e53cb3ae-2082-40f2-ba3b-8e4ff342075b.pdf",
+   "What it supported, or what is missing and why": "Ather Q2 FY27 investor PPT: revenue from ops 1,464.24, company EBITDA 74.17 (includes other income), non-vehicle revenue 15%"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=2aa51138-014a-47b2-8b46-d6392bbbd296.pdf",
+   "What it supported, or what is missing and why": "Ather Q3 FY26 investor PPT: 9M FY26 revenue from ops INR 24,971 Mn (reconciles the standalone Dec 2025 figure)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.indiatoday.in/auto/bikes/story/tvs-motor-sales-rise-12-in-november-ev-sales-jump-54-3051146-2026-12-01",
+   "What it supported, or what is missing and why": "TVS Nov 2026: total 2W 5,55,110; electric 2W 58,950"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.business-standard.com/companies/news/tvs-motor-sales-rise-12-year-on-year-to-581-000-units-in-november-126120100578_1.html",
+   "What it supported, or what is missing and why": "Same TVS EV figure (58,950), 2W 5.55 lakh (read in search result text only)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.indiatoday.in/auto/bikes/story/hero-motocorp-records-557-lakh-dispatches-in-november-2026-vida-sales-grow-106-3051265-2026-12-01",
+   "What it supported, or what is missing and why": "Hero Nov 2026: total dispatches 5,57,335; Vida dispatches 24,708"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.rushlane.com/bajaj-auto-sales-nov-2026-domestic-decline-exports-grow-12562520.html",
+   "What it supported, or what is missing and why": "Bajaj Nov 2026: 2W 3,82,099 total; domestic 2W 1,80,333; 2W exports 2,01,766"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://auto.hindustantimes.com/auto/electric-vehicles/electric-two-wheeler-sales-jump-79-yoy-to-2-23-lakh-units-in-november-2026-41796730318488.html",
+   "What it supported, or what is missing and why": "FADA e2W retail Nov 2026: industry 2,23,858; TVS 58,741; Bajaj 52,429; Ather 32,818; Hero 28,042; Greaves 12,680; Ola 8,775"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/api/company/1285444/schedules/?parent=Other%20Assets&section=balance-sheet&consolidated=true",
+   "What it supported, or what is missing and why": "Ather: Cash Equivalents line in Screener Other Assets schedule (consolidated)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/api/company/3502/schedules/?parent=Other%20Assets&section=balance-sheet&consolidated=true",
+   "What it supported, or what is missing and why": "TVS: Cash Equivalents line in Screener Other Assets schedule (consolidated)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/api/company/369/schedules/?parent=Other%20Assets&section=balance-sheet&consolidated=true",
+   "What it supported, or what is missing and why": "Bajaj: Cash Equivalents line in Screener Other Assets schedule (consolidated)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/api/company/1308/schedules/?parent=Other%20Assets&section=balance-sheet&consolidated=true",
+   "What it supported, or what is missing and why": "Hero: Cash Equivalents line in Screener Other Assets schedule (consolidated)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/api/company/1284881/schedules/?parent=Other%20Assets&section=balance-sheet&consolidated=true",
+   "What it supported, or what is missing and why": "Ola: Cash Equivalents line in Screener Other Assets schedule (consolidated)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.google.com/finance/quote/ATHERENERG:NSE",
+   "What it supported, or what is missing and why": "Price and market cap cross-check, 16 Dec 2026 about 10:27 to 10:29 IST"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.google.com/finance/quote/TVSMOTOR:NSE",
+   "What it supported, or what is missing and why": "Price and market cap cross-check, 16 Dec 2026 about 10:27 to 10:29 IST"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.google.com/finance/quote/BAJAJ-AUTO:NSE",
+   "What it supported, or what is missing and why": "Price and market cap cross-check, 16 Dec 2026 about 10:27 to 10:29 IST"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.google.com/finance/quote/HEROMOTOCO:NSE",
+   "What it supported, or what is missing and why": "Price and market cap cross-check, 16 Dec 2026 about 10:27 to 10:29 IST"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.google.com/finance/quote/OLAELEC:NSE",
+   "What it supported, or what is missing and why": "Price and market cap cross-check, 16 Dec 2026 about 10:27 to 10:29 IST"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/api/company/3502/schedules/?parent=Other%20Assets&section=balance-sheet",
+   "What it supported, or what is missing and why": "Data points in Peers_Valuation (see Ref_Inputs)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "Peers_Valuation",
+   "Source URL": "https://www.screener.in/api/company/369/schedules/?parent=Other%20Assets&section=balance-sheet",
+   "What it supported, or what is missing and why": "Data points in Peers_Valuation (see Ref_Inputs)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1510202617430_SP.html",
+   "What it supported, or what is missing and why": "Source"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745402636567.pdf",
+   "What it supported, or what is missing and why": "Shareholding for pre-IPO (RHP dated 2025-04-22)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRL1/544397_652025171030_SHP.xml",
+   "What it supported, or what is missing and why": "Shareholding for 2025-05-02"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_2172025143920_SP.html",
+   "What it supported, or what is missing and why": "Shareholding for 2025-06-30"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_17102025174151_SP.html",
+   "What it supported, or what is missing and why": "Shareholding for 2025-09-30"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1712026203020_SP.html",
+   "What it supported, or what is missing and why": "Shareholding for 2025-12-31"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_2042026162115_SP.html",
+   "What it supported, or what is missing and why": "Shareholding for 2026-03-31"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_1072026183133_SP.html",
+   "What it supported, or what is missing and why": "Shareholding for 2026-06-30"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/XBRLFILES/SHPXBRLDataXML/544397_287202617022_SP.html",
+   "What it supported, or what is missing and why": "Shareholding for 2026-07-20 (interim allotment SHP; not a quarter end)"
+  },
+  {
+   "Type": "Source",
+   "Tab": "NKSquared_Stake",
+   "Source URL": "https://www.bseindia.com/stock-share-price/ather-energy-ltd/atherenerg/544397/",
+   "What it supported, or what is missing and why": "Shareholding for 2026-12-31"
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-11 Ather: EVFY 32,758 (used) vs Autopunditz 32,786 (seen by parent)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-10: later EVFY Nov article revises Oct to ~2,25,600 total, TVS ~60,870, Ather ~32,200, Vida ~30,100. Used first report 2,23,847."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-09: total 2,03,411 (used) vs 1.97 lakh and 2,07,134 (live 2 Oct) cited in same article; revised 2,08,705 (EVFY Oct article; TVS 54,430, Ather 30,945, Vida 24,440)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-08: ACP 182,936 (used) vs EVFY ~1.72 lakh (rounded). EVFY brands: TVS 46,587, Bajaj 45,861, Ather 27,218, Vida 17,432, Ola 13,132. EVFY Bajaj 45,861 equals ACP's revised July Bajaj, so EVFY Aug likely mixed months; not used. EVFY gives Aug total 1,82,078 in its Sep article."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-07: ACP and EVFY identical (191,949). ACP heading says Ola 13,113, body says 13,313; used 13,113 (EVFY agrees). Moneycontrol 173,294 (pulled 29 Jul, early). Revised July: 205,629 (ACP Aug), 205,880 (EVFY Oct); TVS 55,823, Bajaj 45,862, Ather 30,636, Vida 22,989, Ola 14,228, Greaves 10,135."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-06: ACP 193,495 (used) vs ACP Jul article 194,938 (TVS 47,413, Bajaj 43,504, Vida 21,892, Ola 16,249, Greaves 10,938). No EVFY June article found."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-05: ACP 170,570 (used) vs EVFY ~1.64 lakh; EVFY TVS 42,443, Bajaj 39,105, Ather 28,190, Vida 19,052, Ola 15,139. ACP Jul article: TVS 43,018, Ola 15,279."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-04: ACP TVS 37,661 (used) vs EVFY 37,827; other brands equal. ACP Jul article: TVS April 40,118, Ola 12,380."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-03: ACP 190,941 (used). EVFY TVS 49,453 (ACP 49,304), Ampere 7,973 (ACP 7,965). Revised totals: 192,343 (ACP Apr), 199,268 (ACP May), 199,386 (ACP Jun), 199,411 (ACP/EVFY Jul). Revised brands: TVS 49,719 then 51,632, Bajaj 46,544 then 47,751, Ather 36,125, Vida 22,202."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-02: ACP used. EVFY TVS 31,601, Ather 20,582, Vida 12,514, Ampere 4,726 (1 to 2 units off). EVFY revised: TVS 31,871, Bajaj 25,513, Ather 20,836, Vida 12,599, Ola 3,973, Ampere 4,727."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2026-01: ACP used. EVFY TVS 34,428, Bajaj 25,505, Ather 21,915, Vida 13,273, Ola 7,511, Ampere 5,336. Revised (ACP Feb / EVFY Feb): TVS 34,741, Bajaj 25,717, Ather 22,130, Vida 13,349, Ola 7,531, Ampere 5,342."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-12: two data pulls exist. Used EVFY: TVS 25,039, Bajaj 18,790, Ather 17,052, Vida 10,701, Ola 9,020, Ampere 4,753, total 93,619 (NewsBytes). Earlier pull (e-vehicleinfo, Outlook Business, Entrackr, ~1 to 2 Jan): TVS 24,317, Bajaj 18,197, Ather 16,391, Vida 10,340, Ola 8,402, Greaves 4,335; e-vehicleinfo table incl. Others sums to 93,024 (calculated); Entrackr says ~93,000. EVreporter (VAHAN 2 Jan, excl. Telangana and low-speed) says E2W 97,399 with brand split only in an image. Ola's own claim 9,020 matches EVFY."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2024-12: 73,316 vs 73,721 (ACP Feb 2025); Ola 13,769 vs 13,794 (ACP Jan 2025)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-01: 97,677 vs 98,259 (ACP Feb 2025). ACP Jan 2026 article: TVS 24,027, Bajaj 21,470, Ather 13,097, Vida 1,626, Ola 24,413, Greaves 3,613; Ola 24,399/24,411 in other ACP articles."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-02: 75,995 vs 76,720 (ACP Feb 2026: TVS 18,955, Bajaj 21,571, Ather 11,978, Vida 2,696, Greaves 3,730). Ola 8,647 vs 8,661/8,673 later. Ola's own press claim was 25,000+ (not VAHAN)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-03: 130,274 vs 131,163, 131,364, 131,460 (ACP Mar 2026: TVS 30,772, Bajaj 35,215, Vida 8,039, Ola 23,634; Ather +128% and Greaves +41% only)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-04: 91,791 vs 92,345, 92,492, 92,536 (ACP Apr 2026: TVS 19,176, Bajaj 19,162, Ather 13,332, Vida 6,150, Ola 19,824). ACP Apr 2026's TVS 19,176 is lower than the first report 19,736, odd for a revision; ACP's own Apr 2025 text also says TVS sold \"19,709 iQubes\" once (Ola's figure), so treat TVS Apr 2025 with care."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-05: 100,266 vs 100,904 (ACP Jun 2025) vs 104,896 (ACP May 2026: TVS 25,804, Bajaj 22,643, Ather 14,101, Vida 7,385, Ola 18,967, Greaves 4,325)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-06: 105,282 vs 110,719 (ACP Jun 2026: TVS \"26,74\" typo in text, Bajaj 23,987, Ather 16,015, Vida 7,920, Ola 20,697, Greaves 4,334). ACP Jun 2025 body also says Ola June 2024 was 38,859 vs 36,859 in its header (prior-prior year, not used)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-07: 102,924 vs ACP Jul 2026 article: TVS 23,592, Bajaj 20,557, Ather 17,834, Vida 10,835, Ola 18,449, Greaves 4,266 (no total). ACP Aug 2025 says Vida July 10,537."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-08: 104,306 vs 104,960 (ACP Sep 2025: TVS 24,281, Ather 18,069) vs 109,673 (ACP Aug 2026: Bajaj 12,246, Ather 19,210, Vida 13,769, Greaves 4,567). ACP Aug 2026 gives Ola Aug 2025 as 14,228 but says Ola fell 29% YoY; 14,228 is also its July 2026 Ola figure, so that value looks wrong. Not used."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-09: 104,056 vs EVFY Sep 2026 YoY +85% (implies a higher revised base, not stated)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-10: 143,713 vs 144,625 (ACP Nov 2025), 144,899 (ACP CY2025), 145,006 (ACP Feb 2026), 1,50,891 (EVFY Oct 2026: TVS 31,076, Bajaj 32,462, Ather 30,246, Vida 16,499, Ola 16,439). ACP Nov 2025: Bajaj 31,392, Ather 28,405, Vida 16,014, Greaves 7,632; ACP CY2025: Ather 28,475."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2025-11: 116,849 vs EVFY 1,24,914 (used for its +79% YoY). ACP Feb 2026: TVS 30,584, Ather 20,488; ACP CY2025: Ola 8,436."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Q3 FY26 other income: 42.09 in the Q4 FY26 filing comparative vs 37.05 on Screener standalone. Used the filing, because revenue 953.64 + 42.09 = 995.73 matches Ather's Q3 FY26 total income."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Q1 FY26 revenue per 2W unit: 1,21,729 in the Q1 FY26 deck vs 1,21,751 restated in the Q1 FY27 deck. Used the original."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Q1 FY26 non-vehicle revenue: 13% in the KPI table vs 12% on another slide of the same deck. The sheet calculates 13.0%."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Q1 FY27 standalone vs consolidated: finance cost 21.57 vs 21.58, D&A 38.94 vs 38.96, PBT (50.87) vs (51.09). Used consolidated."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Market cap, Screener vs Google Finance (16 Dec 2026 morning): Ather 81,700 vs ~81,914; TVS 2,08,644 vs ~2,08,000 (2.08T); Bajaj 2,90,455 vs ~2,95,000 (2.95T); Hero 1,05,975 vs ~1,06,000 (1.06T); Ola 15,346 vs ~14,324 (143.24B). Used Screener. The Bajaj gap (about 1.6%) and the Ola gap (about 7%) are larger than price differences explain, so the two sources use different share counts. Bajaj's equity capital fell from 280 to 275 Cr between Mar and Sep 2026 on Screener (consistent with a buyback). Ola's equity capital rose from 4,411 to 4,628 Cr, and Screener shows a new Nov 2026 shareholding column, so Ola's share count changed recently. I did not verify the exact current share count of either from an exchange filing. Treat both as open."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Screener page metadata vs page body: the meta description shows Ather mcap 81,899 and Ola 15,266 (cached), while the page body shows 81,700 and 15,346. Used the page body."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Prices: Screener 10:20 IST vs Google 10:27-10:29 IST, differences under 0.5% (Ather 2,056 vs 2,061.40; TVS 4,392 vs 4,381.50; Bajaj 10,570 vs 10,556; Hero 5,294 vs 5,297; Ola 30.70 vs 30.73). Used Screener."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "EV volumes, dispatch vs retail (Nov 2026): TVS 58,950 (company dispatch) vs 58,741 (FADA retail); Hero Vida 24,708 (dispatch) vs 28,042 (FADA retail). Used company dispatch for TVS and Hero. For Bajaj only FADA retail was found (52,429)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "1. How much did Kamath buy from Bansal? Inc42/ET (Jun-2024) says Kamath bought 5.3% and Hero bought 2.2% of Bansal's last 7.5%."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "The RHP's own transfer table shows Bansal's last shares going to Hero MotoCorp on 02-Aug-2024 and 05-Aug-2024. That includes 1,051,047 equity shares at Rs 210.73."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "The RHP shows the Kamath entities at 2.65% + 2.65% = 5.30% (fully diluted) about one year before the RHP, with Bansal still holding 2.26%."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "So 5.3% matches the RHP's combined Kamath figure at ~Apr-2024. But the news framing (\"remaining 7.5%, of which 5.3% to Kamath\") does not fit the RHP sequence, where Kamath's stake was already in place a year before the RHP."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Used: RHP and BSE filings for all share counts. The news is kept only as context for how the stake was acquired."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "2. Different % bases. The RHP 2.28% is pre-offer on a fully diluted basis. SHP % is on total shares outstanding (1.85% at listing). SHP files also report a \"% assuming full conversion\" (e.g. 1.03% / 1.05% in Sep-2026). Tab 4 uses the SHP % of total shares."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "3. Names and categories. The name is filed as \"Nksquared\" (SHPs), \"Nksquared .\" (20-Jul-2026 SHP), \"NKSquared\" and \"NK Squared\" (RHP)."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "In the pre-listing SHP both were filed under Any Others > \"Firm\"."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "From Jun-2025 they appear under \"Resident Individuals holding nominal share capital in excess of Rs 2 lakh\"."
+  },
+  {
+   "Type": "Disagreement",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Holder names in Tab 4 are kept exactly as filed in each document."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "VAHAN dashboard not read directly: it blocks automated access from this environment. All units are first-report VAHAN pulls as printed by Autocar Professional, EVFY and NewsBytes. VAHAN keeps revising counts upward, so these will be slightly below today's VAHAN figures."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Telangana is not in VAHAN, so industry totals and shares exclude it."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Dec 2024 Hero Vida taken from the Jan 2025 article (later pull); Dec 2025 total from NewsBytes, brands from EVFY (same pull)."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Monthly_Registrations",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Publisher-reported YoY % (kept in Notes) uses revised prior-year bases, so it will not equal the calculated YoY %."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Q1 to Q4 FY26 are standalone, not consolidated: Ather had no subsidiaries until FY27, so only standalone statements were filed. Q1 and Q2 FY27 are consolidated."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Cash and investments left blank for Q1 FY26, Q3 FY26 and Q1 FY27: Ather publishes a balance sheet only with half-year and full-year results."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Cash and investments excludes \"other financial assets\", which hold part of the IPO money in bank deposits (Rs 1,615 Cr unused IPO money in deposits at 31 Mar 2026 per the filing). Totals including them are in the Notes column."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Revenue per vehicle for Q3 and Q4 FY26 is derived from cumulative 9M, H1 and FY KPIs; the company does not give those quarters separately. Q4 FY26 non-vehicle % not reported quarterly (FY26 13%)."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Gross margin % uses the company's Adjusted Gross Margin definition on total income, which includes other income. Concall transcripts were not read; figures come from results filings and investor decks."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Quarterly_Financials",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "NSE filings site not read directly; the same company filings were read on BSE."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Ather Q3 FY26 in TTM is standalone (Screener has no consolidated Dec 2025 column)."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Shares outstanding not verified against exchange filings; market cap taken as shown by Screener. Bajaj and Ola market caps differ from Google Finance by about 1.6% and 7%."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Net cash/debt uses Screener consolidated borrowings, cash equivalents and all investments. TVS and Bajaj consolidated debt is mostly their finance arms; Hero investments include associates. EV/Sales for these three is therefore not like for like."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "Peers_Valuation",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "No Bajaj EV dispatch figure found, so Bajaj is left out of the ICE comment percentage. Whether Hero Vida sits inside Hero total dispatches is not stated."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Dec 2026 quarter shareholding not filed yet (due about 21 Jan 2027)."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "No filing, bulk deal or block deal found that explains the 2026 sales by NKSquared and Kamath Associates. Both are near the 1% level, below which they would drop out of the named-holder list."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "NKSquared_Stake",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "RHP read only in part (first 200 of 586 pages); the July 2026 QIP placement document was not opened. Trendlyne holder history pages need a login."
+  },
+  {
+   "Type": "Gap",
+   "Tab": "All",
+   "Source URL": null,
+   "What it supported, or what is missing and why": "Helper tabs Ref_Prior_Year (Dec 2024 to Nov 2025 units for YoY and Dec 2025 MoM) and Ref_Inputs (line items used by formulas) are part of this file; their URLs are listed above."
+  }
+ ]
+}
